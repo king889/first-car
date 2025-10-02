@@ -8,12 +8,12 @@
 #define Q 85 //55
 #define Mode_Change 102 //66
 
-#define ADD 
-#define REDUCE 
-#define FORWARD 
-#define BACKWORD
-#define LEFT
-#define RIGHT
+#define ADD 1 
+#define REDUCE 2 
+#define FORWARD 3
+#define BACKWORD4
+#define LEFT 5
+#define RIGHT 6
 
 #define MAX_STACK 10
 
@@ -206,3 +206,17 @@ void menu_control(uint8_t key){
         }
     }
 }
+
+// 获取当前菜单选项的完整路径
+char* get_current_menu_path(void) {
+    static char path[16];
+    
+    if (current_menu && pointer < current_menu->item_num) {
+        snprintf(path, sizeof(path), "%d", current_menu->items[pointer].val);
+        return path;
+    }
+    return "Invalid";
+}
+
+
+

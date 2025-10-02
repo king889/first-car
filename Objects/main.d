@@ -34,3 +34,5 @@
 .\objects\main.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\main.o: User\Menu.h
 .\objects\main.o: .\Hardware\Motor.h
+.\objects\main.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\String.h
+.\objects\main.o: User\BT_Control.h

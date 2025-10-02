@@ -4,15 +4,17 @@
 #include "Serial.h"
 #include "Menu.h"
 #include "Motor.h"
+#include "String.h"
+#include "BT_Control.h"
 
 uint8_t RxData;
-
+char* current_path;
 int main(void)
 {
 	
 	Motor_Init();
-	Motor1_SetSpeed(50);
-	Motor2_SetSpeed(50);
+//	Motor1_SetSpeed(50);
+//	Motor2_SetSpeed(50);
 	
 	Serial_Init();
 	menu_control(5);
@@ -21,14 +23,21 @@ int main(void)
 	
 	while (1)
 	{
+		char* current_path = get_current_menu_path();
 		
 		
+		//OLED_ShowString(1,1,current_path);
 		
 		if (Serial_GetRxFlag() == 1)
 		{
 			RxData = Serial_GetRxData();
 			//OLED_ShowNum(1,1,RxData,1);
 			menu_control(RxData);
+			if(strcmp(current_path, "3") == 0){
+				BT_Control();
+			
+			}
+			
 			
 		}
 

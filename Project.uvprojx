@@ -755,6 +755,16 @@
               <FileType>5</FileType>
               <FilePath>.\User\Menu.h</FilePath>
             </File>
+            <File>
+              <FileName>BT_Control.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\User\BT_Control.c</FilePath>
+            </File>
+            <File>
+              <FileName>BT_Control.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\User\BT_Control.h</FilePath>
+            </File>
           </Files>
         </Group>
       </Groups>
