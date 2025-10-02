@@ -6,9 +6,11 @@
 #include "Motor.h"
 #include "String.h"
 #include "BT_Control.h"
+#include "servo.h"
 
 uint8_t RxData;
 char* current_path;
+
 int main(void)
 {
 	
@@ -17,6 +19,8 @@ int main(void)
 //	Motor2_SetSpeed(50);
 	
 	Serial_Init();
+	Servo_Init();
+	Servo_SetAngle(15);
 	menu_control(5);
 	
 	menu_control(17);

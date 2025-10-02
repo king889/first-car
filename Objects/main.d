@@ -36,3 +36,4 @@
 .\objects\main.o: .\Hardware\Motor.h
 .\objects\main.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\String.h
 .\objects\main.o: User\BT_Control.h
+.\objects\main.o: .\Hardware\servo.h
