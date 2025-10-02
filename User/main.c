@@ -3,20 +3,27 @@
 #include "OLED.h"
 #include "Serial.h"
 #include "Menu.h"
+#include "Motor.h"
 
 uint8_t RxData;
 
 int main(void)
 {
 	
+	Motor_Init();
+	Motor1_SetSpeed(50);
+	Motor2_SetSpeed(50);
 	
 	Serial_Init();
 	menu_control(5);
 	
 	menu_control(17);
-
+	
 	while (1)
 	{
+		
+		
+		
 		if (Serial_GetRxFlag() == 1)
 		{
 			RxData = Serial_GetRxData();
