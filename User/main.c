@@ -37,10 +37,13 @@ int main(void)
 			RxData = Serial_GetRxData();
 			//OLED_ShowNum(1,1,RxData,1);
 			menu_control(RxData);
-			if(strcmp(current_path, "3") == 0){
+			if(strcmp(current_path, "5") == 0){
+				
 				BT_Control();
+				
 			
 			}
+
 			
 			
 		}

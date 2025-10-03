@@ -1,6 +1,7 @@
 #include "stm32f10x.h"                  // Device header
 #include "OLED.h"
 #include "stdio.h"
+#include "BT_Control.h"
 #define W 17 //11
 #define S 34 //22
 #define A 51 //33
@@ -8,6 +9,7 @@
 #define Q 85 //55
 #define Mode_Change 102 //66
 
+#define UPDATE 7
 #define ADD 1 
 #define REDUCE 2 
 #define FORWARD 3
@@ -16,6 +18,8 @@
 #define RIGHT 6
 
 #define MAX_STACK 10
+extern uint16_t Speed;
+
 
 typedef struct Menu_Item
 {
@@ -97,10 +101,13 @@ uint8_t display(Menu* menu, uint8_t pointer, uint8_t mode){
         if (i==pointer){
             OLED_ShowString(i+2,1,"->");
             OLED_ShowString(i+2,3,menu->items[i].title);
+			if(menu->items[i].canmod==0 && menu->items[i].val==5){OLED_ShowNum(i+2,14,Speed,3);}
+			
         }
         else{
             OLED_ShowString(i+2,1,"  ");  // 清除之前的箭头
             OLED_ShowString(i+2,3,menu->items[i].title);
+			if(menu->items[i].canmod==0 && menu->items[i].val==5){OLED_ShowNum(i+2,14,Speed,3);}
         }
     }
     return 0;
@@ -135,7 +142,7 @@ static Menu Blue_Tooth = {
     .title = "BT Control",
     .item_num = 1,
     .items = {
-        {"Status", NULL, 3, 0},
+        {"Speed", NULL,5,0},
     }
 };
 
@@ -205,6 +212,9 @@ void menu_control(uint8_t key){
             display(current_menu, pointer, mode);
         }
     }
+	else if(key == UPDATE){
+		display(current_menu, pointer, mode);
+	}
 }
 
 // 获取当前菜单选项的完整路径

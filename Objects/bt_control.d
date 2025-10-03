@@ -31,3 +31,4 @@
 .\objects\bt_control.o: .\Hardware\Motor.h
 .\objects\bt_control.o: .\Hardware\Serial.h
 .\objects\bt_control.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+.\objects\bt_control.o: User\Menu.h
