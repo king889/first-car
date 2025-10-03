@@ -795,6 +795,16 @@
               <FileType>5</FileType>
               <FilePath>.\User\Radrr.h</FilePath>
             </File>
+            <File>
+              <FileName>Line.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\User\Line.c</FilePath>
+            </File>
+            <File>
+              <FileName>Line.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\User\Line.h</FilePath>
+            </File>
           </Files>
         </Group>
       </Groups>

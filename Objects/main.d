@@ -38,3 +38,4 @@
 .\objects\main.o: User\BT_Control.h
 .\objects\main.o: .\Hardware\servo.h
 .\objects\main.o: User\Radrr.h
+.\objects\main.o: User\Line.h
