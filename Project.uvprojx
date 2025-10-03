@@ -785,6 +785,16 @@
               <FileType>5</FileType>
               <FilePath>.\User\BT_Control.h</FilePath>
             </File>
+            <File>
+              <FileName>Radrr.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\User\Radrr.c</FilePath>
+            </File>
+            <File>
+              <FileName>Radrr.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\User\Radrr.h</FilePath>
+            </File>
           </Files>
         </Group>
       </Groups>

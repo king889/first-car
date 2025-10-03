@@ -7,6 +7,7 @@
 #include "String.h"
 #include "BT_Control.h"
 #include "servo.h"
+#include "Radrr.h"
 
 uint8_t RxData;
 char* current_path;
@@ -19,27 +20,29 @@ int main(void)
 //	Motor2_SetSpeed(50);
 	
 	Serial_Init();
-	Servo_Init();
-	Servo_SetAngle(15);
-	menu_control(5);
-	
-	menu_control(17);
+	//Servo_Init();
+	//Servo_SetAngle(15);
+	//menu_control(5);
+	//Radar_Init();
+	//menu_control(17);
+	Avoidance_Init();
 	
 	while (1)
 	{
-		char* current_path = get_current_menu_path();
-		
+		Auto_Avoidance();
+		//char* current_path = get_current_menu_path();
+		//Radar_Scan();
 		
 		//OLED_ShowString(1,1,current_path);
 		
-		if (Serial_GetRxFlag() == 1)
-		{
-			RxData = Serial_GetRxData();
+		//if (Serial_GetRxFlag() == 1)
+		//{
+			//RxData = Serial_GetRxData();
 			//OLED_ShowNum(1,1,RxData,1);
-			menu_control(RxData);
-			if(strcmp(current_path, "5") == 0){
+			//menu_control(RxData);
+			//if(strcmp(current_path, "5") == 0){
 				
-				BT_Control();
+				//BT_Control();
 				
 			
 			}
@@ -48,5 +51,5 @@ int main(void)
 			
 		}
 
-	}
-}
+	//}
+//}

@@ -196,15 +196,8 @@ Section Cross References
     hcsr04.o(i.HCSR04_Init) refers to stm32f10x_gpio.o(i.GPIO_ResetBits) for GPIO_ResetBits
     main.o(i.main) refers to motor.o(i.Motor_Init) for Motor_Init
     main.o(i.main) refers to serial.o(i.Serial_Init) for Serial_Init
-    main.o(i.main) refers to servo.o(i.Servo_Init) for Servo_Init
-    main.o(i.main) refers to servo.o(i.Servo_SetAngle) for Servo_SetAngle
-    main.o(i.main) refers to menu.o(i.menu_control) for menu_control
-    main.o(i.main) refers to menu.o(i.get_current_menu_path) for get_current_menu_path
-    main.o(i.main) refers to serial.o(i.Serial_GetRxFlag) for Serial_GetRxFlag
-    main.o(i.main) refers to serial.o(i.Serial_GetRxData) for Serial_GetRxData
-    main.o(i.main) refers to strcmp.o(.text) for strcmp
-    main.o(i.main) refers to bt_control.o(i.BT_Control) for BT_Control
-    main.o(i.main) refers to main.o(.data) for RxData
+    main.o(i.main) refers to radrr.o(i.Avoidance_Init) for Avoidance_Init
+    main.o(i.main) refers to radrr.o(i.Auto_Avoidance) for Auto_Avoidance
     menu.o(i.can_go_back) refers to menu.o(.data) for stack_top
     menu.o(i.display) refers to oled.o(i.OLED_Clear) for OLED_Clear
     menu.o(i.display) refers to oled.o(i.OLED_ShowString) for OLED_ShowString
@@ -231,6 +224,38 @@ Section Cross References
     bt_control.o(i.BT_Control) refers to motor.o(i.Motor2_SetSpeed) for Motor2_SetSpeed
     bt_control.o(i.BT_Control) refers to menu.o(i.menu_control) for menu_control
     bt_control.o(i.BT_Control) refers to bt_control.o(.data) for direction
+    radrr.o(i.Auto_Avoidance) refers to radrr.o(i.Get_Distance_At_Angle) for Get_Distance_At_Angle
+    radrr.o(i.Auto_Avoidance) refers to printfa.o(i.__0sprintf) for __2sprintf
+    radrr.o(i.Auto_Avoidance) refers to oled.o(i.OLED_ShowString) for OLED_ShowString
+    radrr.o(i.Auto_Avoidance) refers to radrr.o(i.Smart_Avoidance) for Smart_Avoidance
+    radrr.o(i.Auto_Avoidance) refers to radrr.o(i.Move_Forward) for Move_Forward
+    radrr.o(i.Auto_Avoidance) refers to radrr.o(.data) for check_counter
+    radrr.o(i.Avoidance_Init) refers to servo.o(i.Servo_Init) for Servo_Init
+    radrr.o(i.Avoidance_Init) refers to hcsr04.o(i.HCSR04_Init) for HCSR04_Init
+    radrr.o(i.Avoidance_Init) refers to oled.o(i.OLED_Init) for OLED_Init
+    radrr.o(i.Avoidance_Init) refers to servo.o(i.Servo_SetAngle) for Servo_SetAngle
+    radrr.o(i.Avoidance_Init) refers to delay.o(i.Delay_ms) for Delay_ms
+    radrr.o(i.Get_Distance_At_Angle) refers to fflti.o(.text) for __aeabi_i2f
+    radrr.o(i.Get_Distance_At_Angle) refers to servo.o(i.Servo_SetAngle) for Servo_SetAngle
+    radrr.o(i.Get_Distance_At_Angle) refers to delay.o(i.Delay_ms) for Delay_ms
+    radrr.o(i.Get_Distance_At_Angle) refers to hcsr04.o(i.HCSR04_GetDistance) for HCSR04_GetDistance
+    radrr.o(i.Move_Backward) refers to motor.o(i.Motor1_SetSpeed) for Motor1_SetSpeed
+    radrr.o(i.Move_Backward) refers to motor.o(i.Motor2_SetSpeed) for Motor2_SetSpeed
+    radrr.o(i.Move_Forward) refers to motor.o(i.Motor1_SetSpeed) for Motor1_SetSpeed
+    radrr.o(i.Move_Forward) refers to motor.o(i.Motor2_SetSpeed) for Motor2_SetSpeed
+    radrr.o(i.Smart_Avoidance) refers to radrr.o(i.Stop) for Stop
+    radrr.o(i.Smart_Avoidance) refers to delay.o(i.Delay_ms) for Delay_ms
+    radrr.o(i.Smart_Avoidance) refers to radrr.o(i.Move_Backward) for Move_Backward
+    radrr.o(i.Smart_Avoidance) refers to radrr.o(i.Get_Distance_At_Angle) for Get_Distance_At_Angle
+    radrr.o(i.Smart_Avoidance) refers to radrr.o(i.Turn_Left) for Turn_Left
+    radrr.o(i.Smart_Avoidance) refers to radrr.o(i.Turn_Right) for Turn_Right
+    radrr.o(i.Smart_Avoidance) refers to servo.o(i.Servo_SetAngle) for Servo_SetAngle
+    radrr.o(i.Stop) refers to motor.o(i.Motor1_SetSpeed) for Motor1_SetSpeed
+    radrr.o(i.Stop) refers to motor.o(i.Motor2_SetSpeed) for Motor2_SetSpeed
+    radrr.o(i.Turn_Left) refers to motor.o(i.Motor1_SetSpeed) for Motor1_SetSpeed
+    radrr.o(i.Turn_Left) refers to motor.o(i.Motor2_SetSpeed) for Motor2_SetSpeed
+    radrr.o(i.Turn_Right) refers to motor.o(i.Motor1_SetSpeed) for Motor1_SetSpeed
+    radrr.o(i.Turn_Right) refers to motor.o(i.Motor2_SetSpeed) for Motor2_SetSpeed
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
@@ -479,6 +504,8 @@ Section Cross References
     fmul.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
     fdiv.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
     fdiv.o(.text) refers to fepilogue.o(.text) for _float_round
+    fflti.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    fflti.o(.text) refers to fepilogue.o(.text) for _float_epilogue
     ffixui.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
     entry2.o(.ARM.Collect$$$$00000001) refers to entry2.o(.ARM.Collect$$$$00002712) for __lit__00000000
     entry2.o(.ARM.Collect$$$$00002712) refers to startup_stm32f10x_md.o(STACK) for __initial_sp
@@ -694,7 +721,6 @@ Removing Unused input sections from the image.
     Removing stm32f10x_gpio.o(i.GPIO_EventOutputConfig), (32 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_PinLockConfig), (18 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_ReadInputData), (8 bytes).
-    Removing stm32f10x_gpio.o(i.GPIO_ReadInputDataBit), (18 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_ReadOutputData), (8 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_ReadOutputDataBit), (18 bytes).
     Removing stm32f10x_gpio.o(i.GPIO_StructInit), (16 bytes).
@@ -955,9 +981,7 @@ Removing Unused input sections from the image.
     Removing stm32f10x_wwdg.o(i.WWDG_SetCounter), (16 bytes).
     Removing stm32f10x_wwdg.o(i.WWDG_SetPrescaler), (24 bytes).
     Removing stm32f10x_wwdg.o(i.WWDG_SetWindowValue), (40 bytes).
-    Removing delay.o(i.Delay_ms), (24 bytes).
     Removing delay.o(i.Delay_s), (24 bytes).
-    Removing delay.o(i.Delay_us), (46 bytes).
     Removing led.o(i.LED1_OFF), (16 bytes).
     Removing led.o(i.LED1_ON), (16 bytes).
     Removing led.o(i.LED1_Turn), (36 bytes).
@@ -967,9 +991,13 @@ Removing Unused input sections from the image.
     Removing led.o(i.LED_Init), (52 bytes).
     Removing key.o(i.Key_GetNum), (92 bytes).
     Removing key.o(i.Key_Init), (44 bytes).
+    Removing oled.o(i.OLED_Pow), (20 bytes).
     Removing oled.o(i.OLED_ShowBinNum), (62 bytes).
     Removing oled.o(i.OLED_ShowHexNum), (84 bytes).
+    Removing oled.o(i.OLED_ShowNum), (68 bytes).
     Removing oled.o(i.OLED_ShowSignedNum), (102 bytes).
+    Removing serial.o(i.Serial_GetRxData), (12 bytes).
+    Removing serial.o(i.Serial_GetRxFlag), (28 bytes).
     Removing serial.o(i.Serial_Pow), (20 bytes).
     Removing serial.o(i.Serial_Printf), (36 bytes).
     Removing serial.o(i.Serial_SendArray), (26 bytes).
@@ -977,11 +1005,21 @@ Removing Unused input sections from the image.
     Removing serial.o(i.Serial_SendNumber), (58 bytes).
     Removing serial.o(i.Serial_SendString), (26 bytes).
     Removing serial.o(i.fputc), (16 bytes).
-    Removing hcsr04.o(i.HCSR04_GetDistance), (152 bytes).
-    Removing hcsr04.o(i.HCSR04_Init), (68 bytes).
-    Removing hcsr04.o(.data), (4 bytes).
+    Removing main.o(.data), (8 bytes).
+    Removing menu.o(i.can_go_back), (16 bytes).
+    Removing menu.o(i.display), (296 bytes).
+    Removing menu.o(i.down), (18 bytes).
+    Removing menu.o(i.get_current_menu_path), (88 bytes).
+    Removing menu.o(i.menu_control), (468 bytes).
+    Removing menu.o(i.restore_menu_state), (80 bytes).
+    Removing menu.o(i.save_menu_state), (56 bytes).
+    Removing menu.o(i.up), (16 bytes).
+    Removing menu.o(.bss), (96 bytes).
+    Removing menu.o(.data), (1917 bytes).
+    Removing bt_control.o(i.BT_Control), (232 bytes).
+    Removing bt_control.o(.data), (4 bytes).
 
-475 unused section(s) (total 19052 bytes) removed from the image.
+486 unused section(s) (total 22163 bytes) removed from the image.
 
 ==============================================================================
 
@@ -991,48 +1029,47 @@ Image Symbol Table
 
     Symbol Name                              Value     Ov Type        Size  Object(Section)
 
-    ../clib/../cmprslib/zerorunl2.c          0x00000000   Number         0  __dczerorl2.o ABSOLUTE
     ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
     ../clib/microlib/division.c              0x00000000   Number         0  uldiv.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
-    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
-    ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf5.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
     ../clib/microlib/printf/stubs.s          0x00000000   Number         0  stubs.o ABSOLUTE
     ../clib/microlib/stdio/streams.c         0x00000000   Number         0  stdout.o ABSOLUTE
-    ../clib/microlib/string/strcmp.c         0x00000000   Number         0  strcmp.o ABSOLUTE
     ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
-    ../fplib/microlib/fpadd.c                0x00000000   Number         0  dadd.o ABSOLUTE
     ../fplib/microlib/fpadd.c                0x00000000   Number         0  fadd.o ABSOLUTE
+    ../fplib/microlib/fpadd.c                0x00000000   Number         0  dadd.o ABSOLUTE
     ../fplib/microlib/fpdiv.c                0x00000000   Number         0  ddiv.o ABSOLUTE
     ../fplib/microlib/fpdiv.c                0x00000000   Number         0  fdiv.o ABSOLUTE
-    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  fepilogue.o ABSOLUTE
     ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  depilogue.o ABSOLUTE
+    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  fepilogue.o ABSOLUTE
     ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixul.o ABSOLUTE
     ../fplib/microlib/fpfix.c                0x00000000   Number         0  ffixui.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  fflti.o ABSOLUTE
     ../fplib/microlib/fpmul.c                0x00000000   Number         0  dmul.o ABSOLUTE
     ../fplib/microlib/fpmul.c                0x00000000   Number         0  fmul.o ABSOLUTE
     Hardware\HCSR04.c                        0x00000000   Number         0  hcsr04.o ABSOLUTE
@@ -1072,6 +1109,7 @@ Image Symbol Table
     System\Delay.c                           0x00000000   Number         0  delay.o ABSOLUTE
     User\BT_Control.c                        0x00000000   Number         0  bt_control.o ABSOLUTE
     User\Menu.c                              0x00000000   Number         0  menu.o ABSOLUTE
+    User\Radrr.c                             0x00000000   Number         0  radrr.o ABSOLUTE
     User\main.c                              0x00000000   Number         0  main.o ABSOLUTE
     User\stm32f10x_it.c                      0x00000000   Number         0  stm32f10x_it.o ABSOLUTE
     cdrcmple.s                               0x00000000   Number         0  cdrcmple.o ABSOLUTE
@@ -1090,136 +1128,129 @@ Image Symbol Table
     .ARM.Collect$$$$00002712                 0x080000fc   Section        4  entry2.o(.ARM.Collect$$$$00002712)
     __lit__00000000                          0x080000fc   Data           4  entry2.o(.ARM.Collect$$$$00002712)
     .text                                    0x08000100   Section       36  startup_stm32f10x_md.o(.text)
-    .text                                    0x08000124   Section        0  strcmp.o(.text)
-    .text                                    0x08000140   Section        0  fadd.o(.text)
-    .text                                    0x080001f0   Section        0  fmul.o(.text)
-    .text                                    0x08000254   Section        0  fdiv.o(.text)
-    .text                                    0x080002d0   Section        0  ffixui.o(.text)
-    .text                                    0x080002f8   Section        0  uidiv.o(.text)
-    .text                                    0x08000324   Section        0  uldiv.o(.text)
-    .text                                    0x08000386   Section        0  fepilogue.o(.text)
-    .text                                    0x08000386   Section        0  iusefp.o(.text)
-    .text                                    0x080003f4   Section        0  dadd.o(.text)
-    .text                                    0x08000542   Section        0  dmul.o(.text)
-    .text                                    0x08000626   Section        0  ddiv.o(.text)
-    .text                                    0x08000704   Section        0  dfixul.o(.text)
-    .text                                    0x08000734   Section       48  cdrcmple.o(.text)
-    .text                                    0x08000764   Section       36  init.o(.text)
-    .text                                    0x08000788   Section        0  llshl.o(.text)
-    .text                                    0x080007a6   Section        0  llushr.o(.text)
-    .text                                    0x080007c6   Section        0  llsshr.o(.text)
-    .text                                    0x080007ea   Section        0  depilogue.o(.text)
-    .text                                    0x080008a4   Section        0  __dczerorl2.o(.text)
-    i.BT_Control                             0x080008fc   Section        0  bt_control.o(i.BT_Control)
-    i.BusFault_Handler                       0x080009e4   Section        0  stm32f10x_it.o(i.BusFault_Handler)
-    i.DebugMon_Handler                       0x080009e8   Section        0  stm32f10x_it.o(i.DebugMon_Handler)
-    i.GPIO_Init                              0x080009ea   Section        0  stm32f10x_gpio.o(i.GPIO_Init)
-    i.GPIO_PinRemapConfig                    0x08000b00   Section        0  stm32f10x_gpio.o(i.GPIO_PinRemapConfig)
-    i.GPIO_ResetBits                         0x08000b90   Section        0  stm32f10x_gpio.o(i.GPIO_ResetBits)
-    i.GPIO_SetBits                           0x08000b94   Section        0  stm32f10x_gpio.o(i.GPIO_SetBits)
-    i.GPIO_WriteBit                          0x08000b98   Section        0  stm32f10x_gpio.o(i.GPIO_WriteBit)
-    i.HardFault_Handler                      0x08000ba2   Section        0  stm32f10x_it.o(i.HardFault_Handler)
-    i.MemManage_Handler                      0x08000ba6   Section        0  stm32f10x_it.o(i.MemManage_Handler)
-    i.Motor1_SetSpeed                        0x08000bac   Section        0  motor.o(i.Motor1_SetSpeed)
-    i.Motor2_SetSpeed                        0x08000bec   Section        0  motor.o(i.Motor2_SetSpeed)
-    i.Motor_Init                             0x08000c30   Section        0  motor.o(i.Motor_Init)
-    i.NMI_Handler                            0x08000c48   Section        0  stm32f10x_it.o(i.NMI_Handler)
-    i.NVIC_Init                              0x08000c4c   Section        0  misc.o(i.NVIC_Init)
-    i.NVIC_PriorityGroupConfig               0x08000cbc   Section        0  misc.o(i.NVIC_PriorityGroupConfig)
-    i.OLED_Clear                             0x08000cd0   Section        0  oled.o(i.OLED_Clear)
-    i.OLED_I2C_Init                          0x08000cfc   Section        0  oled.o(i.OLED_I2C_Init)
-    i.OLED_I2C_SendByte                      0x08000d4c   Section        0  oled.o(i.OLED_I2C_SendByte)
-    i.OLED_I2C_Start                         0x08000da8   Section        0  oled.o(i.OLED_I2C_Start)
-    i.OLED_I2C_Stop                          0x08000ddc   Section        0  oled.o(i.OLED_I2C_Stop)
-    i.OLED_Init                              0x08000e04   Section        0  oled.o(i.OLED_Init)
-    i.OLED_Pow                               0x08000eb2   Section        0  oled.o(i.OLED_Pow)
-    i.OLED_SetCursor                         0x08000ec6   Section        0  oled.o(i.OLED_SetCursor)
-    i.OLED_ShowChar                          0x08000ee8   Section        0  oled.o(i.OLED_ShowChar)
-    i.OLED_ShowNum                           0x08000f5c   Section        0  oled.o(i.OLED_ShowNum)
-    i.OLED_ShowString                        0x08000fa0   Section        0  oled.o(i.OLED_ShowString)
-    i.OLED_WriteCommand                      0x08000fc8   Section        0  oled.o(i.OLED_WriteCommand)
-    i.OLED_WriteData                         0x08000fe8   Section        0  oled.o(i.OLED_WriteData)
-    i.PWM_Init                               0x08001008   Section        0  motor.o(i.PWM_Init)
-    i.PWM_Servo_Init                         0x080010ec   Section        0  servo.o(i.PWM_Servo_Init)
-    i.PWM_SetCompare1                        0x08001184   Section        0  servo.o(i.PWM_SetCompare1)
-    i.PWM_SetCompare3                        0x08001194   Section        0  motor.o(i.PWM_SetCompare3)
-    i.PWM_SetCompare4                        0x080011a8   Section        0  motor.o(i.PWM_SetCompare4)
-    i.PendSV_Handler                         0x080011bc   Section        0  stm32f10x_it.o(i.PendSV_Handler)
-    i.RCC_APB1PeriphClockCmd                 0x080011c0   Section        0  stm32f10x_rcc.o(i.RCC_APB1PeriphClockCmd)
-    i.RCC_APB2PeriphClockCmd                 0x080011e0   Section        0  stm32f10x_rcc.o(i.RCC_APB2PeriphClockCmd)
-    i.RCC_GetClocksFreq                      0x08001200   Section        0  stm32f10x_rcc.o(i.RCC_GetClocksFreq)
-    i.SVC_Handler                            0x080012d4   Section        0  stm32f10x_it.o(i.SVC_Handler)
-    i.Serial_GetRxData                       0x080012d8   Section        0  serial.o(i.Serial_GetRxData)
-    i.Serial_GetRxFlag                       0x080012e4   Section        0  serial.o(i.Serial_GetRxFlag)
-    i.Serial_Init                            0x08001300   Section        0  serial.o(i.Serial_Init)
-    i.Servo_Init                             0x080013b8   Section        0  servo.o(i.Servo_Init)
-    i.Servo_SetAngle                         0x080013c0   Section        0  servo.o(i.Servo_SetAngle)
-    i.SetSysClock                            0x080013fc   Section        0  system_stm32f10x.o(i.SetSysClock)
-    SetSysClock                              0x080013fd   Thumb Code     8  system_stm32f10x.o(i.SetSysClock)
-    i.SetSysClockTo72                        0x08001404   Section        0  system_stm32f10x.o(i.SetSysClockTo72)
-    SetSysClockTo72                          0x08001405   Thumb Code   214  system_stm32f10x.o(i.SetSysClockTo72)
-    i.SysTick_Handler                        0x080014e4   Section        0  stm32f10x_it.o(i.SysTick_Handler)
-    i.SystemInit                             0x080014e8   Section        0  system_stm32f10x.o(i.SystemInit)
-    i.TIM_Cmd                                0x08001548   Section        0  stm32f10x_tim.o(i.TIM_Cmd)
-    i.TIM_InternalClockConfig                0x08001560   Section        0  stm32f10x_tim.o(i.TIM_InternalClockConfig)
-    i.TIM_OC1Init                            0x0800156c   Section        0  stm32f10x_tim.o(i.TIM_OC1Init)
-    i.TIM_OC3Init                            0x08001604   Section        0  stm32f10x_tim.o(i.TIM_OC3Init)
-    i.TIM_OC4Init                            0x080016a4   Section        0  stm32f10x_tim.o(i.TIM_OC4Init)
-    i.TIM_OCStructInit                       0x08001720   Section        0  stm32f10x_tim.o(i.TIM_OCStructInit)
-    i.TIM_SetCompare1                        0x08001734   Section        0  stm32f10x_tim.o(i.TIM_SetCompare1)
-    i.TIM_SetCompare3                        0x08001738   Section        0  stm32f10x_tim.o(i.TIM_SetCompare3)
-    i.TIM_SetCompare4                        0x0800173c   Section        0  stm32f10x_tim.o(i.TIM_SetCompare4)
-    i.TIM_TimeBaseInit                       0x08001744   Section        0  stm32f10x_tim.o(i.TIM_TimeBaseInit)
-    i.USART1_IRQHandler                      0x080017e8   Section        0  serial.o(i.USART1_IRQHandler)
-    i.USART_ClearITPendingBit                0x08001820   Section        0  stm32f10x_usart.o(i.USART_ClearITPendingBit)
-    i.USART_Cmd                              0x0800183e   Section        0  stm32f10x_usart.o(i.USART_Cmd)
-    i.USART_GetITStatus                      0x08001856   Section        0  stm32f10x_usart.o(i.USART_GetITStatus)
-    i.USART_ITConfig                         0x080018aa   Section        0  stm32f10x_usart.o(i.USART_ITConfig)
-    i.USART_Init                             0x080018f4   Section        0  stm32f10x_usart.o(i.USART_Init)
-    i.USART_ReceiveData                      0x080019cc   Section        0  stm32f10x_usart.o(i.USART_ReceiveData)
-    i.UsageFault_Handler                     0x080019d6   Section        0  stm32f10x_it.o(i.UsageFault_Handler)
-    i.__0snprintf                            0x080019dc   Section        0  printfa.o(i.__0snprintf)
-    i.__scatterload_copy                     0x08001a0c   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x08001a1a   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x08001a1c   Section       14  handlers.o(i.__scatterload_zeroinit)
-    i._fp_digits                             0x08001a2c   Section        0  printfa.o(i._fp_digits)
-    _fp_digits                               0x08001a2d   Thumb Code   366  printfa.o(i._fp_digits)
-    i._printf_core                           0x08001bb0   Section        0  printfa.o(i._printf_core)
-    _printf_core                             0x08001bb1   Thumb Code  1744  printfa.o(i._printf_core)
-    i._printf_post_padding                   0x0800228c   Section        0  printfa.o(i._printf_post_padding)
-    _printf_post_padding                     0x0800228d   Thumb Code    36  printfa.o(i._printf_post_padding)
-    i._printf_pre_padding                    0x080022b0   Section        0  printfa.o(i._printf_pre_padding)
-    _printf_pre_padding                      0x080022b1   Thumb Code    46  printfa.o(i._printf_pre_padding)
-    i._snputc                                0x080022de   Section        0  printfa.o(i._snputc)
-    _snputc                                  0x080022df   Thumb Code    22  printfa.o(i._snputc)
-    i.can_go_back                            0x080022f4   Section        0  menu.o(i.can_go_back)
-    i.display                                0x08002304   Section        0  menu.o(i.display)
-    i.down                                   0x0800242c   Section        0  menu.o(i.down)
-    i.get_current_menu_path                  0x08002440   Section        0  menu.o(i.get_current_menu_path)
-    i.main                                   0x08002498   Section        0  main.o(i.main)
-    i.menu_control                           0x080024f4   Section        0  menu.o(i.menu_control)
-    i.restore_menu_state                     0x080026c8   Section        0  menu.o(i.restore_menu_state)
-    i.save_menu_state                        0x08002718   Section        0  menu.o(i.save_menu_state)
-    i.up                                     0x08002750   Section        0  menu.o(i.up)
-    .constdata                               0x08002760   Section     1520  oled.o(.constdata)
+    .text                                    0x08000124   Section        0  fadd.o(.text)
+    .text                                    0x080001d4   Section        0  fmul.o(.text)
+    .text                                    0x08000238   Section        0  fdiv.o(.text)
+    .text                                    0x080002b4   Section        0  fflti.o(.text)
+    .text                                    0x080002c6   Section        0  ffixui.o(.text)
+    .text                                    0x080002ee   Section        0  uidiv.o(.text)
+    .text                                    0x0800031a   Section        0  uldiv.o(.text)
+    .text                                    0x0800037c   Section        0  fepilogue.o(.text)
+    .text                                    0x0800037c   Section        0  iusefp.o(.text)
+    .text                                    0x080003ea   Section        0  dadd.o(.text)
+    .text                                    0x08000538   Section        0  dmul.o(.text)
+    .text                                    0x0800061c   Section        0  ddiv.o(.text)
+    .text                                    0x080006fa   Section        0  dfixul.o(.text)
+    .text                                    0x0800072c   Section       48  cdrcmple.o(.text)
+    .text                                    0x0800075c   Section       36  init.o(.text)
+    .text                                    0x08000780   Section        0  llshl.o(.text)
+    .text                                    0x0800079e   Section        0  llushr.o(.text)
+    .text                                    0x080007be   Section        0  llsshr.o(.text)
+    .text                                    0x080007e2   Section        0  depilogue.o(.text)
+    i.Auto_Avoidance                         0x0800089c   Section        0  radrr.o(i.Auto_Avoidance)
+    i.Avoidance_Init                         0x08000934   Section        0  radrr.o(i.Avoidance_Init)
+    i.BusFault_Handler                       0x08000958   Section        0  stm32f10x_it.o(i.BusFault_Handler)
+    i.DebugMon_Handler                       0x0800095c   Section        0  stm32f10x_it.o(i.DebugMon_Handler)
+    i.Delay_ms                               0x0800095e   Section        0  delay.o(i.Delay_ms)
+    i.Delay_us                               0x08000976   Section        0  delay.o(i.Delay_us)
+    i.GPIO_Init                              0x080009a4   Section        0  stm32f10x_gpio.o(i.GPIO_Init)
+    i.GPIO_PinRemapConfig                    0x08000abc   Section        0  stm32f10x_gpio.o(i.GPIO_PinRemapConfig)
+    i.GPIO_ReadInputDataBit                  0x08000b4c   Section        0  stm32f10x_gpio.o(i.GPIO_ReadInputDataBit)
+    i.GPIO_ResetBits                         0x08000b5e   Section        0  stm32f10x_gpio.o(i.GPIO_ResetBits)
+    i.GPIO_SetBits                           0x08000b62   Section        0  stm32f10x_gpio.o(i.GPIO_SetBits)
+    i.GPIO_WriteBit                          0x08000b66   Section        0  stm32f10x_gpio.o(i.GPIO_WriteBit)
+    i.Get_Distance_At_Angle                  0x08000b70   Section        0  radrr.o(i.Get_Distance_At_Angle)
+    i.HCSR04_GetDistance                     0x08000b94   Section        0  hcsr04.o(i.HCSR04_GetDistance)
+    i.HCSR04_Init                            0x08000c2c   Section        0  hcsr04.o(i.HCSR04_Init)
+    i.HardFault_Handler                      0x08000c70   Section        0  stm32f10x_it.o(i.HardFault_Handler)
+    i.MemManage_Handler                      0x08000c74   Section        0  stm32f10x_it.o(i.MemManage_Handler)
+    i.Motor1_SetSpeed                        0x08000c78   Section        0  motor.o(i.Motor1_SetSpeed)
+    i.Motor2_SetSpeed                        0x08000cb8   Section        0  motor.o(i.Motor2_SetSpeed)
+    i.Motor_Init                             0x08000cfc   Section        0  motor.o(i.Motor_Init)
+    i.Move_Backward                          0x08000d14   Section        0  radrr.o(i.Move_Backward)
+    i.Move_Forward                           0x08000d28   Section        0  radrr.o(i.Move_Forward)
+    i.NMI_Handler                            0x08000d38   Section        0  stm32f10x_it.o(i.NMI_Handler)
+    i.NVIC_Init                              0x08000d3c   Section        0  misc.o(i.NVIC_Init)
+    i.NVIC_PriorityGroupConfig               0x08000dac   Section        0  misc.o(i.NVIC_PriorityGroupConfig)
+    i.OLED_Clear                             0x08000dc0   Section        0  oled.o(i.OLED_Clear)
+    i.OLED_I2C_Init                          0x08000dec   Section        0  oled.o(i.OLED_I2C_Init)
+    i.OLED_I2C_SendByte                      0x08000e3c   Section        0  oled.o(i.OLED_I2C_SendByte)
+    i.OLED_I2C_Start                         0x08000e98   Section        0  oled.o(i.OLED_I2C_Start)
+    i.OLED_I2C_Stop                          0x08000ecc   Section        0  oled.o(i.OLED_I2C_Stop)
+    i.OLED_Init                              0x08000ef4   Section        0  oled.o(i.OLED_Init)
+    i.OLED_SetCursor                         0x08000fa2   Section        0  oled.o(i.OLED_SetCursor)
+    i.OLED_ShowChar                          0x08000fc4   Section        0  oled.o(i.OLED_ShowChar)
+    i.OLED_ShowString                        0x08001038   Section        0  oled.o(i.OLED_ShowString)
+    i.OLED_WriteCommand                      0x08001060   Section        0  oled.o(i.OLED_WriteCommand)
+    i.OLED_WriteData                         0x08001080   Section        0  oled.o(i.OLED_WriteData)
+    i.PWM_Init                               0x080010a0   Section        0  motor.o(i.PWM_Init)
+    i.PWM_Servo_Init                         0x08001184   Section        0  servo.o(i.PWM_Servo_Init)
+    i.PWM_SetCompare1                        0x0800121c   Section        0  servo.o(i.PWM_SetCompare1)
+    i.PWM_SetCompare3                        0x0800122c   Section        0  motor.o(i.PWM_SetCompare3)
+    i.PWM_SetCompare4                        0x08001240   Section        0  motor.o(i.PWM_SetCompare4)
+    i.PendSV_Handler                         0x08001254   Section        0  stm32f10x_it.o(i.PendSV_Handler)
+    i.RCC_APB1PeriphClockCmd                 0x08001258   Section        0  stm32f10x_rcc.o(i.RCC_APB1PeriphClockCmd)
+    i.RCC_APB2PeriphClockCmd                 0x08001278   Section        0  stm32f10x_rcc.o(i.RCC_APB2PeriphClockCmd)
+    i.RCC_GetClocksFreq                      0x08001298   Section        0  stm32f10x_rcc.o(i.RCC_GetClocksFreq)
+    i.SVC_Handler                            0x0800136c   Section        0  stm32f10x_it.o(i.SVC_Handler)
+    i.Serial_Init                            0x08001370   Section        0  serial.o(i.Serial_Init)
+    i.Servo_Init                             0x08001428   Section        0  servo.o(i.Servo_Init)
+    i.Servo_SetAngle                         0x08001430   Section        0  servo.o(i.Servo_SetAngle)
+    i.SetSysClock                            0x0800146c   Section        0  system_stm32f10x.o(i.SetSysClock)
+    SetSysClock                              0x0800146d   Thumb Code     8  system_stm32f10x.o(i.SetSysClock)
+    i.SetSysClockTo72                        0x08001474   Section        0  system_stm32f10x.o(i.SetSysClockTo72)
+    SetSysClockTo72                          0x08001475   Thumb Code   214  system_stm32f10x.o(i.SetSysClockTo72)
+    i.Smart_Avoidance                        0x08001554   Section        0  radrr.o(i.Smart_Avoidance)
+    i.Stop                                   0x080015d4   Section        0  radrr.o(i.Stop)
+    i.SysTick_Handler                        0x080015e4   Section        0  stm32f10x_it.o(i.SysTick_Handler)
+    i.SystemInit                             0x080015e8   Section        0  system_stm32f10x.o(i.SystemInit)
+    i.TIM_Cmd                                0x08001648   Section        0  stm32f10x_tim.o(i.TIM_Cmd)
+    i.TIM_InternalClockConfig                0x08001660   Section        0  stm32f10x_tim.o(i.TIM_InternalClockConfig)
+    i.TIM_OC1Init                            0x0800166c   Section        0  stm32f10x_tim.o(i.TIM_OC1Init)
+    i.TIM_OC3Init                            0x08001704   Section        0  stm32f10x_tim.o(i.TIM_OC3Init)
+    i.TIM_OC4Init                            0x080017a4   Section        0  stm32f10x_tim.o(i.TIM_OC4Init)
+    i.TIM_OCStructInit                       0x08001820   Section        0  stm32f10x_tim.o(i.TIM_OCStructInit)
+    i.TIM_SetCompare1                        0x08001834   Section        0  stm32f10x_tim.o(i.TIM_SetCompare1)
+    i.TIM_SetCompare3                        0x08001838   Section        0  stm32f10x_tim.o(i.TIM_SetCompare3)
+    i.TIM_SetCompare4                        0x0800183c   Section        0  stm32f10x_tim.o(i.TIM_SetCompare4)
+    i.TIM_TimeBaseInit                       0x08001844   Section        0  stm32f10x_tim.o(i.TIM_TimeBaseInit)
+    i.Turn_Left                              0x080018e8   Section        0  radrr.o(i.Turn_Left)
+    i.Turn_Right                             0x080018f8   Section        0  radrr.o(i.Turn_Right)
+    i.USART1_IRQHandler                      0x08001908   Section        0  serial.o(i.USART1_IRQHandler)
+    i.USART_ClearITPendingBit                0x08001940   Section        0  stm32f10x_usart.o(i.USART_ClearITPendingBit)
+    i.USART_Cmd                              0x0800195e   Section        0  stm32f10x_usart.o(i.USART_Cmd)
+    i.USART_GetITStatus                      0x08001976   Section        0  stm32f10x_usart.o(i.USART_GetITStatus)
+    i.USART_ITConfig                         0x080019ca   Section        0  stm32f10x_usart.o(i.USART_ITConfig)
+    i.USART_Init                             0x08001a14   Section        0  stm32f10x_usart.o(i.USART_Init)
+    i.USART_ReceiveData                      0x08001aec   Section        0  stm32f10x_usart.o(i.USART_ReceiveData)
+    i.UsageFault_Handler                     0x08001af6   Section        0  stm32f10x_it.o(i.UsageFault_Handler)
+    i.__0sprintf                             0x08001afc   Section        0  printfa.o(i.__0sprintf)
+    i.__scatterload_copy                     0x08001b24   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x08001b32   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x08001b34   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i._fp_digits                             0x08001b44   Section        0  printfa.o(i._fp_digits)
+    _fp_digits                               0x08001b45   Thumb Code   366  printfa.o(i._fp_digits)
+    i._printf_core                           0x08001cc8   Section        0  printfa.o(i._printf_core)
+    _printf_core                             0x08001cc9   Thumb Code  1744  printfa.o(i._printf_core)
+    i._printf_post_padding                   0x080023a4   Section        0  printfa.o(i._printf_post_padding)
+    _printf_post_padding                     0x080023a5   Thumb Code    36  printfa.o(i._printf_post_padding)
+    i._printf_pre_padding                    0x080023c8   Section        0  printfa.o(i._printf_pre_padding)
+    _printf_pre_padding                      0x080023c9   Thumb Code    46  printfa.o(i._printf_pre_padding)
+    i._sputc                                 0x080023f6   Section        0  printfa.o(i._sputc)
+    _sputc                                   0x080023f7   Thumb Code    10  printfa.o(i._sputc)
+    i.main                                   0x08002400   Section        0  main.o(i.main)
+    .constdata                               0x08002414   Section     1520  oled.o(.constdata)
     .data                                    0x20000000   Section       20  stm32f10x_rcc.o(.data)
     APBAHBPrescTable                         0x20000000   Data          16  stm32f10x_rcc.o(.data)
     ADCPrescTable                            0x20000010   Data           4  stm32f10x_rcc.o(.data)
     .data                                    0x20000014   Section        2  serial.o(.data)
-    .data                                    0x20000018   Section        8  main.o(.data)
-    .data                                    0x20000020   Section     1917  menu.o(.data)
-    current_menu                             0x20000024   Data           4  menu.o(.data)
-    pointer                                  0x20000028   Data           1  menu.o(.data)
-    mode                                     0x20000029   Data           1  menu.o(.data)
-    Line_Patrol                              0x2000002c   Data         476  menu.o(.data)
-    Explore                                  0x20000208   Data         476  menu.o(.data)
-    Blue_Tooth                               0x200003e4   Data         476  menu.o(.data)
-    main_menu                                0x200005c0   Data         476  menu.o(.data)
-    initialized                              0x2000079c   Data           1  menu.o(.data)
-    .data                                    0x2000079e   Section        4  bt_control.o(.data)
-    .bss                                     0x200007a4   Section       96  menu.o(.bss)
-    path                                     0x200007f4   Data          16  menu.o(.bss)
-    STACK                                    0x20000808   Section     1024  startup_stm32f10x_md.o(STACK)
+    .data                                    0x20000018   Section        4  hcsr04.o(.data)
+    Echo_Time                                0x20000018   Data           4  hcsr04.o(.data)
+    .data                                    0x2000001c   Section       12  radrr.o(.data)
+    front_distance                           0x2000001c   Data           4  radrr.o(.data)
+    check_counter                            0x20000020   Data           4  radrr.o(.data)
+    is_avoiding                              0x20000024   Data           4  radrr.o(.data)
+    STACK                                    0x20000028   Section     1024  startup_stm32f10x_md.o(STACK)
 
     Global Symbols
 
@@ -1270,6 +1301,7 @@ Image Symbol Table
     _printf_x                                0x00000000   Number         0  stubs.o ABSOLUTE
     __cpp_initialize__aeabi_                  - Undefined Weak Reference
     __cxa_finalize                            - Undefined Weak Reference
+    __decompress                              - Undefined Weak Reference
     _clock_init                               - Undefined Weak Reference
     _microlib_exit                            - Undefined Weak Reference
     __Vectors_Size                           0x000000ec   Number         0  startup_stm32f10x_md.o ABSOLUTE
@@ -1327,131 +1359,124 @@ Image Symbol Table
     USB_HP_CAN1_TX_IRQHandler                0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
     USB_LP_CAN1_RX0_IRQHandler               0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
     WWDG_IRQHandler                          0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
-    strcmp                                   0x08000125   Thumb Code    28  strcmp.o(.text)
-    __aeabi_fadd                             0x08000141   Thumb Code   164  fadd.o(.text)
-    __aeabi_fsub                             0x080001e5   Thumb Code     6  fadd.o(.text)
-    __aeabi_frsub                            0x080001eb   Thumb Code     6  fadd.o(.text)
-    __aeabi_fmul                             0x080001f1   Thumb Code   100  fmul.o(.text)
-    __aeabi_fdiv                             0x08000255   Thumb Code   124  fdiv.o(.text)
-    __aeabi_f2uiz                            0x080002d1   Thumb Code    40  ffixui.o(.text)
-    __aeabi_uidiv                            0x080002f9   Thumb Code     0  uidiv.o(.text)
-    __aeabi_uidivmod                         0x080002f9   Thumb Code    44  uidiv.o(.text)
-    __aeabi_uldivmod                         0x08000325   Thumb Code    98  uldiv.o(.text)
-    __I$use$fp                               0x08000387   Thumb Code     0  iusefp.o(.text)
-    _float_round                             0x08000387   Thumb Code    18  fepilogue.o(.text)
-    _float_epilogue                          0x08000399   Thumb Code    92  fepilogue.o(.text)
-    __aeabi_dadd                             0x080003f5   Thumb Code   322  dadd.o(.text)
-    __aeabi_dsub                             0x08000537   Thumb Code     6  dadd.o(.text)
-    __aeabi_drsub                            0x0800053d   Thumb Code     6  dadd.o(.text)
-    __aeabi_dmul                             0x08000543   Thumb Code   228  dmul.o(.text)
-    __aeabi_ddiv                             0x08000627   Thumb Code   222  ddiv.o(.text)
-    __aeabi_d2ulz                            0x08000705   Thumb Code    48  dfixul.o(.text)
-    __aeabi_cdrcmple                         0x08000735   Thumb Code    48  cdrcmple.o(.text)
-    __scatterload                            0x08000765   Thumb Code    28  init.o(.text)
-    __scatterload_rt2                        0x08000765   Thumb Code     0  init.o(.text)
-    __aeabi_llsl                             0x08000789   Thumb Code    30  llshl.o(.text)
-    _ll_shift_l                              0x08000789   Thumb Code     0  llshl.o(.text)
-    __aeabi_llsr                             0x080007a7   Thumb Code    32  llushr.o(.text)
-    _ll_ushift_r                             0x080007a7   Thumb Code     0  llushr.o(.text)
-    __aeabi_lasr                             0x080007c7   Thumb Code    36  llsshr.o(.text)
-    _ll_sshift_r                             0x080007c7   Thumb Code     0  llsshr.o(.text)
-    _double_round                            0x080007eb   Thumb Code    30  depilogue.o(.text)
-    _double_epilogue                         0x08000809   Thumb Code   156  depilogue.o(.text)
-    __decompress                             0x080008a5   Thumb Code     0  __dczerorl2.o(.text)
-    __decompress1                            0x080008a5   Thumb Code    86  __dczerorl2.o(.text)
-    BT_Control                               0x080008fd   Thumb Code   222  bt_control.o(i.BT_Control)
-    BusFault_Handler                         0x080009e5   Thumb Code     4  stm32f10x_it.o(i.BusFault_Handler)
-    DebugMon_Handler                         0x080009e9   Thumb Code     2  stm32f10x_it.o(i.DebugMon_Handler)
-    GPIO_Init                                0x080009eb   Thumb Code   278  stm32f10x_gpio.o(i.GPIO_Init)
-    GPIO_PinRemapConfig                      0x08000b01   Thumb Code   138  stm32f10x_gpio.o(i.GPIO_PinRemapConfig)
-    GPIO_ResetBits                           0x08000b91   Thumb Code     4  stm32f10x_gpio.o(i.GPIO_ResetBits)
-    GPIO_SetBits                             0x08000b95   Thumb Code     4  stm32f10x_gpio.o(i.GPIO_SetBits)
-    GPIO_WriteBit                            0x08000b99   Thumb Code    10  stm32f10x_gpio.o(i.GPIO_WriteBit)
-    HardFault_Handler                        0x08000ba3   Thumb Code     4  stm32f10x_it.o(i.HardFault_Handler)
-    MemManage_Handler                        0x08000ba7   Thumb Code     4  stm32f10x_it.o(i.MemManage_Handler)
-    Motor1_SetSpeed                          0x08000bad   Thumb Code    58  motor.o(i.Motor1_SetSpeed)
-    Motor2_SetSpeed                          0x08000bed   Thumb Code    62  motor.o(i.Motor2_SetSpeed)
-    Motor_Init                               0x08000c31   Thumb Code    18  motor.o(i.Motor_Init)
-    NMI_Handler                              0x08000c49   Thumb Code     2  stm32f10x_it.o(i.NMI_Handler)
-    NVIC_Init                                0x08000c4d   Thumb Code   100  misc.o(i.NVIC_Init)
-    NVIC_PriorityGroupConfig                 0x08000cbd   Thumb Code    10  misc.o(i.NVIC_PriorityGroupConfig)
-    OLED_Clear                               0x08000cd1   Thumb Code    42  oled.o(i.OLED_Clear)
-    OLED_I2C_Init                            0x08000cfd   Thumb Code    76  oled.o(i.OLED_I2C_Init)
-    OLED_I2C_SendByte                        0x08000d4d   Thumb Code    88  oled.o(i.OLED_I2C_SendByte)
-    OLED_I2C_Start                           0x08000da9   Thumb Code    48  oled.o(i.OLED_I2C_Start)
-    OLED_I2C_Stop                            0x08000ddd   Thumb Code    36  oled.o(i.OLED_I2C_Stop)
-    OLED_Init                                0x08000e05   Thumb Code   174  oled.o(i.OLED_Init)
-    OLED_Pow                                 0x08000eb3   Thumb Code    20  oled.o(i.OLED_Pow)
-    OLED_SetCursor                           0x08000ec7   Thumb Code    34  oled.o(i.OLED_SetCursor)
-    OLED_ShowChar                            0x08000ee9   Thumb Code   110  oled.o(i.OLED_ShowChar)
-    OLED_ShowNum                             0x08000f5d   Thumb Code    68  oled.o(i.OLED_ShowNum)
-    OLED_ShowString                          0x08000fa1   Thumb Code    40  oled.o(i.OLED_ShowString)
-    OLED_WriteCommand                        0x08000fc9   Thumb Code    32  oled.o(i.OLED_WriteCommand)
-    OLED_WriteData                           0x08000fe9   Thumb Code    32  oled.o(i.OLED_WriteData)
-    PWM_Init                                 0x08001009   Thumb Code   210  motor.o(i.PWM_Init)
-    PWM_Servo_Init                           0x080010ed   Thumb Code   146  servo.o(i.PWM_Servo_Init)
-    PWM_SetCompare1                          0x08001185   Thumb Code    16  servo.o(i.PWM_SetCompare1)
-    PWM_SetCompare3                          0x08001195   Thumb Code    14  motor.o(i.PWM_SetCompare3)
-    PWM_SetCompare4                          0x080011a9   Thumb Code    14  motor.o(i.PWM_SetCompare4)
-    PendSV_Handler                           0x080011bd   Thumb Code     2  stm32f10x_it.o(i.PendSV_Handler)
-    RCC_APB1PeriphClockCmd                   0x080011c1   Thumb Code    26  stm32f10x_rcc.o(i.RCC_APB1PeriphClockCmd)
-    RCC_APB2PeriphClockCmd                   0x080011e1   Thumb Code    26  stm32f10x_rcc.o(i.RCC_APB2PeriphClockCmd)
-    RCC_GetClocksFreq                        0x08001201   Thumb Code   192  stm32f10x_rcc.o(i.RCC_GetClocksFreq)
-    SVC_Handler                              0x080012d5   Thumb Code     2  stm32f10x_it.o(i.SVC_Handler)
-    Serial_GetRxData                         0x080012d9   Thumb Code     6  serial.o(i.Serial_GetRxData)
-    Serial_GetRxFlag                         0x080012e5   Thumb Code    22  serial.o(i.Serial_GetRxFlag)
-    Serial_Init                              0x08001301   Thumb Code   174  serial.o(i.Serial_Init)
-    Servo_Init                               0x080013b9   Thumb Code     8  servo.o(i.Servo_Init)
-    Servo_SetAngle                           0x080013c1   Thumb Code    48  servo.o(i.Servo_SetAngle)
-    SysTick_Handler                          0x080014e5   Thumb Code     2  stm32f10x_it.o(i.SysTick_Handler)
-    SystemInit                               0x080014e9   Thumb Code    78  system_stm32f10x.o(i.SystemInit)
-    TIM_Cmd                                  0x08001549   Thumb Code    24  stm32f10x_tim.o(i.TIM_Cmd)
-    TIM_InternalClockConfig                  0x08001561   Thumb Code    12  stm32f10x_tim.o(i.TIM_InternalClockConfig)
-    TIM_OC1Init                              0x0800156d   Thumb Code   132  stm32f10x_tim.o(i.TIM_OC1Init)
-    TIM_OC3Init                              0x08001605   Thumb Code   150  stm32f10x_tim.o(i.TIM_OC3Init)
-    TIM_OC4Init                              0x080016a5   Thumb Code   114  stm32f10x_tim.o(i.TIM_OC4Init)
-    TIM_OCStructInit                         0x08001721   Thumb Code    20  stm32f10x_tim.o(i.TIM_OCStructInit)
-    TIM_SetCompare1                          0x08001735   Thumb Code     4  stm32f10x_tim.o(i.TIM_SetCompare1)
-    TIM_SetCompare3                          0x08001739   Thumb Code     4  stm32f10x_tim.o(i.TIM_SetCompare3)
-    TIM_SetCompare4                          0x0800173d   Thumb Code     6  stm32f10x_tim.o(i.TIM_SetCompare4)
-    TIM_TimeBaseInit                         0x08001745   Thumb Code   122  stm32f10x_tim.o(i.TIM_TimeBaseInit)
-    USART1_IRQHandler                        0x080017e9   Thumb Code    44  serial.o(i.USART1_IRQHandler)
-    USART_ClearITPendingBit                  0x08001821   Thumb Code    30  stm32f10x_usart.o(i.USART_ClearITPendingBit)
-    USART_Cmd                                0x0800183f   Thumb Code    24  stm32f10x_usart.o(i.USART_Cmd)
-    USART_GetITStatus                        0x08001857   Thumb Code    84  stm32f10x_usart.o(i.USART_GetITStatus)
-    USART_ITConfig                           0x080018ab   Thumb Code    74  stm32f10x_usart.o(i.USART_ITConfig)
-    USART_Init                               0x080018f5   Thumb Code   210  stm32f10x_usart.o(i.USART_Init)
-    USART_ReceiveData                        0x080019cd   Thumb Code    10  stm32f10x_usart.o(i.USART_ReceiveData)
-    UsageFault_Handler                       0x080019d7   Thumb Code     4  stm32f10x_it.o(i.UsageFault_Handler)
-    __0snprintf                              0x080019dd   Thumb Code    44  printfa.o(i.__0snprintf)
-    __1snprintf                              0x080019dd   Thumb Code     0  printfa.o(i.__0snprintf)
-    __2snprintf                              0x080019dd   Thumb Code     0  printfa.o(i.__0snprintf)
-    __c89snprintf                            0x080019dd   Thumb Code     0  printfa.o(i.__0snprintf)
-    snprintf                                 0x080019dd   Thumb Code     0  printfa.o(i.__0snprintf)
-    __scatterload_copy                       0x08001a0d   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x08001a1b   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x08001a1d   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    can_go_back                              0x080022f5   Thumb Code    12  menu.o(i.can_go_back)
-    display                                  0x08002305   Thumb Code   274  menu.o(i.display)
-    down                                     0x0800242d   Thumb Code    18  menu.o(i.down)
-    get_current_menu_path                    0x08002441   Thumb Code    64  menu.o(i.get_current_menu_path)
-    main                                     0x08002499   Thumb Code    80  main.o(i.main)
-    menu_control                             0x080024f5   Thumb Code   448  menu.o(i.menu_control)
-    restore_menu_state                       0x080026c9   Thumb Code    72  menu.o(i.restore_menu_state)
-    save_menu_state                          0x08002719   Thumb Code    46  menu.o(i.save_menu_state)
-    up                                       0x08002751   Thumb Code    16  menu.o(i.up)
-    OLED_F8x16                               0x08002760   Data        1520  oled.o(.constdata)
-    Region$$Table$$Base                      0x08002d50   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08002d70   Number         0  anon$$obj.o(Region$$Table)
+    __aeabi_fadd                             0x08000125   Thumb Code   164  fadd.o(.text)
+    __aeabi_fsub                             0x080001c9   Thumb Code     6  fadd.o(.text)
+    __aeabi_frsub                            0x080001cf   Thumb Code     6  fadd.o(.text)
+    __aeabi_fmul                             0x080001d5   Thumb Code   100  fmul.o(.text)
+    __aeabi_fdiv                             0x08000239   Thumb Code   124  fdiv.o(.text)
+    __aeabi_i2f                              0x080002b5   Thumb Code    18  fflti.o(.text)
+    __aeabi_f2uiz                            0x080002c7   Thumb Code    40  ffixui.o(.text)
+    __aeabi_uidiv                            0x080002ef   Thumb Code     0  uidiv.o(.text)
+    __aeabi_uidivmod                         0x080002ef   Thumb Code    44  uidiv.o(.text)
+    __aeabi_uldivmod                         0x0800031b   Thumb Code    98  uldiv.o(.text)
+    __I$use$fp                               0x0800037d   Thumb Code     0  iusefp.o(.text)
+    _float_round                             0x0800037d   Thumb Code    18  fepilogue.o(.text)
+    _float_epilogue                          0x0800038f   Thumb Code    92  fepilogue.o(.text)
+    __aeabi_dadd                             0x080003eb   Thumb Code   322  dadd.o(.text)
+    __aeabi_dsub                             0x0800052d   Thumb Code     6  dadd.o(.text)
+    __aeabi_drsub                            0x08000533   Thumb Code     6  dadd.o(.text)
+    __aeabi_dmul                             0x08000539   Thumb Code   228  dmul.o(.text)
+    __aeabi_ddiv                             0x0800061d   Thumb Code   222  ddiv.o(.text)
+    __aeabi_d2ulz                            0x080006fb   Thumb Code    48  dfixul.o(.text)
+    __aeabi_cdrcmple                         0x0800072d   Thumb Code    48  cdrcmple.o(.text)
+    __scatterload                            0x0800075d   Thumb Code    28  init.o(.text)
+    __scatterload_rt2                        0x0800075d   Thumb Code     0  init.o(.text)
+    __aeabi_llsl                             0x08000781   Thumb Code    30  llshl.o(.text)
+    _ll_shift_l                              0x08000781   Thumb Code     0  llshl.o(.text)
+    __aeabi_llsr                             0x0800079f   Thumb Code    32  llushr.o(.text)
+    _ll_ushift_r                             0x0800079f   Thumb Code     0  llushr.o(.text)
+    __aeabi_lasr                             0x080007bf   Thumb Code    36  llsshr.o(.text)
+    _ll_sshift_r                             0x080007bf   Thumb Code     0  llsshr.o(.text)
+    _double_round                            0x080007e3   Thumb Code    30  depilogue.o(.text)
+    _double_epilogue                         0x08000801   Thumb Code   156  depilogue.o(.text)
+    Auto_Avoidance                           0x0800089d   Thumb Code   126  radrr.o(i.Auto_Avoidance)
+    Avoidance_Init                           0x08000935   Thumb Code    30  radrr.o(i.Avoidance_Init)
+    BusFault_Handler                         0x08000959   Thumb Code     4  stm32f10x_it.o(i.BusFault_Handler)
+    DebugMon_Handler                         0x0800095d   Thumb Code     2  stm32f10x_it.o(i.DebugMon_Handler)
+    Delay_ms                                 0x0800095f   Thumb Code    24  delay.o(i.Delay_ms)
+    Delay_us                                 0x08000977   Thumb Code    46  delay.o(i.Delay_us)
+    GPIO_Init                                0x080009a5   Thumb Code   278  stm32f10x_gpio.o(i.GPIO_Init)
+    GPIO_PinRemapConfig                      0x08000abd   Thumb Code   138  stm32f10x_gpio.o(i.GPIO_PinRemapConfig)
+    GPIO_ReadInputDataBit                    0x08000b4d   Thumb Code    18  stm32f10x_gpio.o(i.GPIO_ReadInputDataBit)
+    GPIO_ResetBits                           0x08000b5f   Thumb Code     4  stm32f10x_gpio.o(i.GPIO_ResetBits)
+    GPIO_SetBits                             0x08000b63   Thumb Code     4  stm32f10x_gpio.o(i.GPIO_SetBits)
+    GPIO_WriteBit                            0x08000b67   Thumb Code    10  stm32f10x_gpio.o(i.GPIO_WriteBit)
+    Get_Distance_At_Angle                    0x08000b71   Thumb Code    34  radrr.o(i.Get_Distance_At_Angle)
+    HCSR04_GetDistance                       0x08000b95   Thumb Code   142  hcsr04.o(i.HCSR04_GetDistance)
+    HCSR04_Init                              0x08000c2d   Thumb Code    64  hcsr04.o(i.HCSR04_Init)
+    HardFault_Handler                        0x08000c71   Thumb Code     4  stm32f10x_it.o(i.HardFault_Handler)
+    MemManage_Handler                        0x08000c75   Thumb Code     4  stm32f10x_it.o(i.MemManage_Handler)
+    Motor1_SetSpeed                          0x08000c79   Thumb Code    58  motor.o(i.Motor1_SetSpeed)
+    Motor2_SetSpeed                          0x08000cb9   Thumb Code    62  motor.o(i.Motor2_SetSpeed)
+    Motor_Init                               0x08000cfd   Thumb Code    18  motor.o(i.Motor_Init)
+    Move_Backward                            0x08000d15   Thumb Code    20  radrr.o(i.Move_Backward)
+    Move_Forward                             0x08000d29   Thumb Code    16  radrr.o(i.Move_Forward)
+    NMI_Handler                              0x08000d39   Thumb Code     2  stm32f10x_it.o(i.NMI_Handler)
+    NVIC_Init                                0x08000d3d   Thumb Code   100  misc.o(i.NVIC_Init)
+    NVIC_PriorityGroupConfig                 0x08000dad   Thumb Code    10  misc.o(i.NVIC_PriorityGroupConfig)
+    OLED_Clear                               0x08000dc1   Thumb Code    42  oled.o(i.OLED_Clear)
+    OLED_I2C_Init                            0x08000ded   Thumb Code    76  oled.o(i.OLED_I2C_Init)
+    OLED_I2C_SendByte                        0x08000e3d   Thumb Code    88  oled.o(i.OLED_I2C_SendByte)
+    OLED_I2C_Start                           0x08000e99   Thumb Code    48  oled.o(i.OLED_I2C_Start)
+    OLED_I2C_Stop                            0x08000ecd   Thumb Code    36  oled.o(i.OLED_I2C_Stop)
+    OLED_Init                                0x08000ef5   Thumb Code   174  oled.o(i.OLED_Init)
+    OLED_SetCursor                           0x08000fa3   Thumb Code    34  oled.o(i.OLED_SetCursor)
+    OLED_ShowChar                            0x08000fc5   Thumb Code   110  oled.o(i.OLED_ShowChar)
+    OLED_ShowString                          0x08001039   Thumb Code    40  oled.o(i.OLED_ShowString)
+    OLED_WriteCommand                        0x08001061   Thumb Code    32  oled.o(i.OLED_WriteCommand)
+    OLED_WriteData                           0x08001081   Thumb Code    32  oled.o(i.OLED_WriteData)
+    PWM_Init                                 0x080010a1   Thumb Code   210  motor.o(i.PWM_Init)
+    PWM_Servo_Init                           0x08001185   Thumb Code   146  servo.o(i.PWM_Servo_Init)
+    PWM_SetCompare1                          0x0800121d   Thumb Code    16  servo.o(i.PWM_SetCompare1)
+    PWM_SetCompare3                          0x0800122d   Thumb Code    14  motor.o(i.PWM_SetCompare3)
+    PWM_SetCompare4                          0x08001241   Thumb Code    14  motor.o(i.PWM_SetCompare4)
+    PendSV_Handler                           0x08001255   Thumb Code     2  stm32f10x_it.o(i.PendSV_Handler)
+    RCC_APB1PeriphClockCmd                   0x08001259   Thumb Code    26  stm32f10x_rcc.o(i.RCC_APB1PeriphClockCmd)
+    RCC_APB2PeriphClockCmd                   0x08001279   Thumb Code    26  stm32f10x_rcc.o(i.RCC_APB2PeriphClockCmd)
+    RCC_GetClocksFreq                        0x08001299   Thumb Code   192  stm32f10x_rcc.o(i.RCC_GetClocksFreq)
+    SVC_Handler                              0x0800136d   Thumb Code     2  stm32f10x_it.o(i.SVC_Handler)
+    Serial_Init                              0x08001371   Thumb Code   174  serial.o(i.Serial_Init)
+    Servo_Init                               0x08001429   Thumb Code     8  servo.o(i.Servo_Init)
+    Servo_SetAngle                           0x08001431   Thumb Code    48  servo.o(i.Servo_SetAngle)
+    Smart_Avoidance                          0x08001555   Thumb Code   122  radrr.o(i.Smart_Avoidance)
+    Stop                                     0x080015d5   Thumb Code    16  radrr.o(i.Stop)
+    SysTick_Handler                          0x080015e5   Thumb Code     2  stm32f10x_it.o(i.SysTick_Handler)
+    SystemInit                               0x080015e9   Thumb Code    78  system_stm32f10x.o(i.SystemInit)
+    TIM_Cmd                                  0x08001649   Thumb Code    24  stm32f10x_tim.o(i.TIM_Cmd)
+    TIM_InternalClockConfig                  0x08001661   Thumb Code    12  stm32f10x_tim.o(i.TIM_InternalClockConfig)
+    TIM_OC1Init                              0x0800166d   Thumb Code   132  stm32f10x_tim.o(i.TIM_OC1Init)
+    TIM_OC3Init                              0x08001705   Thumb Code   150  stm32f10x_tim.o(i.TIM_OC3Init)
+    TIM_OC4Init                              0x080017a5   Thumb Code   114  stm32f10x_tim.o(i.TIM_OC4Init)
+    TIM_OCStructInit                         0x08001821   Thumb Code    20  stm32f10x_tim.o(i.TIM_OCStructInit)
+    TIM_SetCompare1                          0x08001835   Thumb Code     4  stm32f10x_tim.o(i.TIM_SetCompare1)
+    TIM_SetCompare3                          0x08001839   Thumb Code     4  stm32f10x_tim.o(i.TIM_SetCompare3)
+    TIM_SetCompare4                          0x0800183d   Thumb Code     6  stm32f10x_tim.o(i.TIM_SetCompare4)
+    TIM_TimeBaseInit                         0x08001845   Thumb Code   122  stm32f10x_tim.o(i.TIM_TimeBaseInit)
+    Turn_Left                                0x080018e9   Thumb Code    16  radrr.o(i.Turn_Left)
+    Turn_Right                               0x080018f9   Thumb Code    16  radrr.o(i.Turn_Right)
+    USART1_IRQHandler                        0x08001909   Thumb Code    44  serial.o(i.USART1_IRQHandler)
+    USART_ClearITPendingBit                  0x08001941   Thumb Code    30  stm32f10x_usart.o(i.USART_ClearITPendingBit)
+    USART_Cmd                                0x0800195f   Thumb Code    24  stm32f10x_usart.o(i.USART_Cmd)
+    USART_GetITStatus                        0x08001977   Thumb Code    84  stm32f10x_usart.o(i.USART_GetITStatus)
+    USART_ITConfig                           0x080019cb   Thumb Code    74  stm32f10x_usart.o(i.USART_ITConfig)
+    USART_Init                               0x08001a15   Thumb Code   210  stm32f10x_usart.o(i.USART_Init)
+    USART_ReceiveData                        0x08001aed   Thumb Code    10  stm32f10x_usart.o(i.USART_ReceiveData)
+    UsageFault_Handler                       0x08001af7   Thumb Code     4  stm32f10x_it.o(i.UsageFault_Handler)
+    __0sprintf                               0x08001afd   Thumb Code    34  printfa.o(i.__0sprintf)
+    __1sprintf                               0x08001afd   Thumb Code     0  printfa.o(i.__0sprintf)
+    __2sprintf                               0x08001afd   Thumb Code     0  printfa.o(i.__0sprintf)
+    __c89sprintf                             0x08001afd   Thumb Code     0  printfa.o(i.__0sprintf)
+    sprintf                                  0x08001afd   Thumb Code     0  printfa.o(i.__0sprintf)
+    __scatterload_copy                       0x08001b25   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x08001b33   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x08001b35   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    main                                     0x08002401   Thumb Code    20  main.o(i.main)
+    OLED_F8x16                               0x08002414   Data        1520  oled.o(.constdata)
+    Region$$Table$$Base                      0x08002a04   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08002a24   Number         0  anon$$obj.o(Region$$Table)
     Serial_RxData                            0x20000014   Data           1  serial.o(.data)
     Serial_RxFlag                            0x20000015   Data           1  serial.o(.data)
-    RxData                                   0x20000018   Data           1  main.o(.data)
-    current_path                             0x2000001c   Data           4  main.o(.data)
-    stack_top                                0x20000020   Data           1  menu.o(.data)
-    direction                                0x2000079e   Data           1  bt_control.o(.data)
-    Speed                                    0x200007a0   Data           2  bt_control.o(.data)
-    menu_stack                               0x200007a4   Data          80  menu.o(.bss)
-    __initial_sp                             0x20000c08   Data           0  startup_stm32f10x_md.o(STACK)
+    __initial_sp                             0x20000428   Data           0  startup_stm32f10x_md.o(STACK)
 
 
 
@@ -1461,157 +1486,152 @@ Memory Map of the image
 
   Image Entry point : 0x080000ed
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00003514, Max: 0x00010000, ABSOLUTE, COMPRESSED[0x00002e2c])
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00002a4c, Max: 0x00010000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00002d70, Max: 0x00010000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00002a24, Max: 0x00010000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x000000ec   Data   RO            3    RESET               startup_stm32f10x_md.o
-    0x080000ec   0x080000ec   0x00000000   Code   RO         3754  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
-    0x080000ec   0x080000ec   0x00000004   Code   RO         4028    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
-    0x080000f0   0x080000f0   0x00000004   Code   RO         4031    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
-    0x080000f4   0x080000f4   0x00000000   Code   RO         4033    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
-    0x080000f4   0x080000f4   0x00000000   Code   RO         4035    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
-    0x080000f4   0x080000f4   0x00000008   Code   RO         4036    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
-    0x080000fc   0x080000fc   0x00000000   Code   RO         4038    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
-    0x080000fc   0x080000fc   0x00000000   Code   RO         4040    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
-    0x080000fc   0x080000fc   0x00000004   Code   RO         4029    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x080000ec   0x080000ec   0x00000000   Code   RO         3818  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x080000ec   0x080000ec   0x00000004   Code   RO         4092    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x080000f0   0x080000f0   0x00000004   Code   RO         4095    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x080000f4   0x080000f4   0x00000000   Code   RO         4097    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x080000f4   0x080000f4   0x00000000   Code   RO         4099    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x080000f4   0x080000f4   0x00000008   Code   RO         4100    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x080000fc   0x080000fc   0x00000000   Code   RO         4102    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x080000fc   0x080000fc   0x00000000   Code   RO         4104    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x080000fc   0x080000fc   0x00000004   Code   RO         4093    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
     0x08000100   0x08000100   0x00000024   Code   RO            4    .text               startup_stm32f10x_md.o
-    0x08000124   0x08000124   0x0000001c   Code   RO         3757    .text               mc_w.l(strcmp.o)
-    0x08000140   0x08000140   0x000000b0   Code   RO         4020    .text               mf_w.l(fadd.o)
-    0x080001f0   0x080001f0   0x00000064   Code   RO         4022    .text               mf_w.l(fmul.o)
-    0x08000254   0x08000254   0x0000007c   Code   RO         4024    .text               mf_w.l(fdiv.o)
-    0x080002d0   0x080002d0   0x00000028   Code   RO         4026    .text               mf_w.l(ffixui.o)
-    0x080002f8   0x080002f8   0x0000002c   Code   RO         4043    .text               mc_w.l(uidiv.o)
-    0x08000324   0x08000324   0x00000062   Code   RO         4045    .text               mc_w.l(uldiv.o)
-    0x08000386   0x08000386   0x00000000   Code   RO         4047    .text               mc_w.l(iusefp.o)
-    0x08000386   0x08000386   0x0000006e   Code   RO         4048    .text               mf_w.l(fepilogue.o)
-    0x080003f4   0x080003f4   0x0000014e   Code   RO         4050    .text               mf_w.l(dadd.o)
-    0x08000542   0x08000542   0x000000e4   Code   RO         4052    .text               mf_w.l(dmul.o)
-    0x08000626   0x08000626   0x000000de   Code   RO         4054    .text               mf_w.l(ddiv.o)
-    0x08000704   0x08000704   0x00000030   Code   RO         4056    .text               mf_w.l(dfixul.o)
-    0x08000734   0x08000734   0x00000030   Code   RO         4058    .text               mf_w.l(cdrcmple.o)
-    0x08000764   0x08000764   0x00000024   Code   RO         4060    .text               mc_w.l(init.o)
-    0x08000788   0x08000788   0x0000001e   Code   RO         4062    .text               mc_w.l(llshl.o)
-    0x080007a6   0x080007a6   0x00000020   Code   RO         4064    .text               mc_w.l(llushr.o)
-    0x080007c6   0x080007c6   0x00000024   Code   RO         4066    .text               mc_w.l(llsshr.o)
-    0x080007ea   0x080007ea   0x000000ba   Code   RO         4068    .text               mf_w.l(depilogue.o)
-    0x080008a4   0x080008a4   0x00000056   Code   RO         4078    .text               mc_w.l(__dczerorl2.o)
-    0x080008fa   0x080008fa   0x00000002   PAD
-    0x080008fc   0x080008fc   0x000000e8   Code   RO         3739    i.BT_Control        bt_control.o
-    0x080009e4   0x080009e4   0x00000004   Code   RO         3617    i.BusFault_Handler  stm32f10x_it.o
-    0x080009e8   0x080009e8   0x00000002   Code   RO         3618    i.DebugMon_Handler  stm32f10x_it.o
-    0x080009ea   0x080009ea   0x00000116   Code   RO         1347    i.GPIO_Init         stm32f10x_gpio.o
-    0x08000b00   0x08000b00   0x00000090   Code   RO         1349    i.GPIO_PinRemapConfig  stm32f10x_gpio.o
-    0x08000b90   0x08000b90   0x00000004   Code   RO         1354    i.GPIO_ResetBits    stm32f10x_gpio.o
-    0x08000b94   0x08000b94   0x00000004   Code   RO         1355    i.GPIO_SetBits      stm32f10x_gpio.o
-    0x08000b98   0x08000b98   0x0000000a   Code   RO         1358    i.GPIO_WriteBit     stm32f10x_gpio.o
-    0x08000ba2   0x08000ba2   0x00000004   Code   RO         3619    i.HardFault_Handler  stm32f10x_it.o
-    0x08000ba6   0x08000ba6   0x00000004   Code   RO         3620    i.MemManage_Handler  stm32f10x_it.o
-    0x08000baa   0x08000baa   0x00000002   PAD
-    0x08000bac   0x08000bac   0x00000040   Code   RO         3479    i.Motor1_SetSpeed   motor.o
-    0x08000bec   0x08000bec   0x00000044   Code   RO         3480    i.Motor2_SetSpeed   motor.o
-    0x08000c30   0x08000c30   0x00000018   Code   RO         3481    i.Motor_Init        motor.o
-    0x08000c48   0x08000c48   0x00000002   Code   RO         3621    i.NMI_Handler       stm32f10x_it.o
-    0x08000c4a   0x08000c4a   0x00000002   PAD
-    0x08000c4c   0x08000c4c   0x00000070   Code   RO          137    i.NVIC_Init         misc.o
-    0x08000cbc   0x08000cbc   0x00000014   Code   RO          138    i.NVIC_PriorityGroupConfig  misc.o
-    0x08000cd0   0x08000cd0   0x0000002a   Code   RO         3289    i.OLED_Clear        oled.o
-    0x08000cfa   0x08000cfa   0x00000002   PAD
-    0x08000cfc   0x08000cfc   0x00000050   Code   RO         3290    i.OLED_I2C_Init     oled.o
-    0x08000d4c   0x08000d4c   0x0000005c   Code   RO         3291    i.OLED_I2C_SendByte  oled.o
-    0x08000da8   0x08000da8   0x00000034   Code   RO         3292    i.OLED_I2C_Start    oled.o
-    0x08000ddc   0x08000ddc   0x00000028   Code   RO         3293    i.OLED_I2C_Stop     oled.o
-    0x08000e04   0x08000e04   0x000000ae   Code   RO         3294    i.OLED_Init         oled.o
-    0x08000eb2   0x08000eb2   0x00000014   Code   RO         3295    i.OLED_Pow          oled.o
-    0x08000ec6   0x08000ec6   0x00000022   Code   RO         3296    i.OLED_SetCursor    oled.o
-    0x08000ee8   0x08000ee8   0x00000074   Code   RO         3298    i.OLED_ShowChar     oled.o
-    0x08000f5c   0x08000f5c   0x00000044   Code   RO         3300    i.OLED_ShowNum      oled.o
-    0x08000fa0   0x08000fa0   0x00000028   Code   RO         3302    i.OLED_ShowString   oled.o
-    0x08000fc8   0x08000fc8   0x00000020   Code   RO         3303    i.OLED_WriteCommand  oled.o
-    0x08000fe8   0x08000fe8   0x00000020   Code   RO         3304    i.OLED_WriteData    oled.o
-    0x08001008   0x08001008   0x000000e4   Code   RO         3482    i.PWM_Init          motor.o
-    0x080010ec   0x080010ec   0x00000098   Code   RO         3521    i.PWM_Servo_Init    servo.o
-    0x08001184   0x08001184   0x00000010   Code   RO         3522    i.PWM_SetCompare1   servo.o
-    0x08001194   0x08001194   0x00000014   Code   RO         3483    i.PWM_SetCompare3   motor.o
-    0x080011a8   0x080011a8   0x00000014   Code   RO         3484    i.PWM_SetCompare4   motor.o
-    0x080011bc   0x080011bc   0x00000002   Code   RO         3622    i.PendSV_Handler    stm32f10x_it.o
-    0x080011be   0x080011be   0x00000002   PAD
-    0x080011c0   0x080011c0   0x00000020   Code   RO         1775    i.RCC_APB1PeriphClockCmd  stm32f10x_rcc.o
-    0x080011e0   0x080011e0   0x00000020   Code   RO         1777    i.RCC_APB2PeriphClockCmd  stm32f10x_rcc.o
-    0x08001200   0x08001200   0x000000d4   Code   RO         1785    i.RCC_GetClocksFreq  stm32f10x_rcc.o
-    0x080012d4   0x080012d4   0x00000002   Code   RO         3623    i.SVC_Handler       stm32f10x_it.o
-    0x080012d6   0x080012d6   0x00000002   PAD
-    0x080012d8   0x080012d8   0x0000000c   Code   RO         3397    i.Serial_GetRxData  serial.o
-    0x080012e4   0x080012e4   0x0000001c   Code   RO         3398    i.Serial_GetRxFlag  serial.o
-    0x08001300   0x08001300   0x000000b8   Code   RO         3399    i.Serial_Init       serial.o
-    0x080013b8   0x080013b8   0x00000008   Code   RO         3523    i.Servo_Init        servo.o
-    0x080013c0   0x080013c0   0x0000003c   Code   RO         3524    i.Servo_SetAngle    servo.o
-    0x080013fc   0x080013fc   0x00000008   Code   RO           24    i.SetSysClock       system_stm32f10x.o
-    0x08001404   0x08001404   0x000000e0   Code   RO           25    i.SetSysClockTo72   system_stm32f10x.o
-    0x080014e4   0x080014e4   0x00000002   Code   RO         3624    i.SysTick_Handler   stm32f10x_it.o
-    0x080014e6   0x080014e6   0x00000002   PAD
-    0x080014e8   0x080014e8   0x00000060   Code   RO           27    i.SystemInit        system_stm32f10x.o
-    0x08001548   0x08001548   0x00000018   Code   RO         2421    i.TIM_Cmd           stm32f10x_tim.o
-    0x08001560   0x08001560   0x0000000c   Code   RO         2448    i.TIM_InternalClockConfig  stm32f10x_tim.o
-    0x0800156c   0x0800156c   0x00000098   Code   RO         2450    i.TIM_OC1Init       stm32f10x_tim.o
-    0x08001604   0x08001604   0x000000a0   Code   RO         2460    i.TIM_OC3Init       stm32f10x_tim.o
-    0x080016a4   0x080016a4   0x0000007c   Code   RO         2465    i.TIM_OC4Init       stm32f10x_tim.o
-    0x08001720   0x08001720   0x00000014   Code   RO         2468    i.TIM_OCStructInit  stm32f10x_tim.o
-    0x08001734   0x08001734   0x00000004   Code   RO         2482    i.TIM_SetCompare1   stm32f10x_tim.o
-    0x08001738   0x08001738   0x00000004   Code   RO         2484    i.TIM_SetCompare3   stm32f10x_tim.o
-    0x0800173c   0x0800173c   0x00000006   Code   RO         2485    i.TIM_SetCompare4   stm32f10x_tim.o
-    0x08001742   0x08001742   0x00000002   PAD
-    0x08001744   0x08001744   0x000000a4   Code   RO         2492    i.TIM_TimeBaseInit  stm32f10x_tim.o
-    0x080017e8   0x080017e8   0x00000038   Code   RO         3406    i.USART1_IRQHandler  serial.o
-    0x08001820   0x08001820   0x0000001e   Code   RO         2957    i.USART_ClearITPendingBit  stm32f10x_usart.o
-    0x0800183e   0x0800183e   0x00000018   Code   RO         2960    i.USART_Cmd         stm32f10x_usart.o
-    0x08001856   0x08001856   0x00000054   Code   RO         2964    i.USART_GetITStatus  stm32f10x_usart.o
-    0x080018aa   0x080018aa   0x0000004a   Code   RO         2966    i.USART_ITConfig    stm32f10x_usart.o
-    0x080018f4   0x080018f4   0x000000d8   Code   RO         2967    i.USART_Init        stm32f10x_usart.o
-    0x080019cc   0x080019cc   0x0000000a   Code   RO         2974    i.USART_ReceiveData  stm32f10x_usart.o
-    0x080019d6   0x080019d6   0x00000004   Code   RO         3625    i.UsageFault_Handler  stm32f10x_it.o
-    0x080019da   0x080019da   0x00000002   PAD
-    0x080019dc   0x080019dc   0x00000030   Code   RO         3993    i.__0snprintf       mc_w.l(printfa.o)
-    0x08001a0c   0x08001a0c   0x0000000e   Code   RO         4072    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x08001a1a   0x08001a1a   0x00000002   Code   RO         4073    i.__scatterload_null  mc_w.l(handlers.o)
-    0x08001a1c   0x08001a1c   0x0000000e   Code   RO         4074    i.__scatterload_zeroinit  mc_w.l(handlers.o)
-    0x08001a2a   0x08001a2a   0x00000002   PAD
-    0x08001a2c   0x08001a2c   0x00000184   Code   RO         3999    i._fp_digits        mc_w.l(printfa.o)
-    0x08001bb0   0x08001bb0   0x000006dc   Code   RO         4000    i._printf_core      mc_w.l(printfa.o)
-    0x0800228c   0x0800228c   0x00000024   Code   RO         4001    i._printf_post_padding  mc_w.l(printfa.o)
-    0x080022b0   0x080022b0   0x0000002e   Code   RO         4002    i._printf_pre_padding  mc_w.l(printfa.o)
-    0x080022de   0x080022de   0x00000016   Code   RO         4003    i._snputc           mc_w.l(printfa.o)
-    0x080022f4   0x080022f4   0x00000010   Code   RO         3680    i.can_go_back       menu.o
-    0x08002304   0x08002304   0x00000128   Code   RO         3681    i.display           menu.o
-    0x0800242c   0x0800242c   0x00000012   Code   RO         3682    i.down              menu.o
-    0x0800243e   0x0800243e   0x00000002   PAD
-    0x08002440   0x08002440   0x00000058   Code   RO         3683    i.get_current_menu_path  menu.o
-    0x08002498   0x08002498   0x0000005c   Code   RO         3577    i.main              main.o
-    0x080024f4   0x080024f4   0x000001d4   Code   RO         3684    i.menu_control      menu.o
-    0x080026c8   0x080026c8   0x00000050   Code   RO         3685    i.restore_menu_state  menu.o
-    0x08002718   0x08002718   0x00000038   Code   RO         3686    i.save_menu_state   menu.o
-    0x08002750   0x08002750   0x00000010   Code   RO         3687    i.up                menu.o
-    0x08002760   0x08002760   0x000005f0   Data   RO         3305    .constdata          oled.o
-    0x08002d50   0x08002d50   0x00000020   Data   RO         4070    Region$$Table       anon$$obj.o
+    0x08000124   0x08000124   0x000000b0   Code   RO         4082    .text               mf_w.l(fadd.o)
+    0x080001d4   0x080001d4   0x00000064   Code   RO         4084    .text               mf_w.l(fmul.o)
+    0x08000238   0x08000238   0x0000007c   Code   RO         4086    .text               mf_w.l(fdiv.o)
+    0x080002b4   0x080002b4   0x00000012   Code   RO         4088    .text               mf_w.l(fflti.o)
+    0x080002c6   0x080002c6   0x00000028   Code   RO         4090    .text               mf_w.l(ffixui.o)
+    0x080002ee   0x080002ee   0x0000002c   Code   RO         4107    .text               mc_w.l(uidiv.o)
+    0x0800031a   0x0800031a   0x00000062   Code   RO         4109    .text               mc_w.l(uldiv.o)
+    0x0800037c   0x0800037c   0x00000000   Code   RO         4111    .text               mc_w.l(iusefp.o)
+    0x0800037c   0x0800037c   0x0000006e   Code   RO         4112    .text               mf_w.l(fepilogue.o)
+    0x080003ea   0x080003ea   0x0000014e   Code   RO         4114    .text               mf_w.l(dadd.o)
+    0x08000538   0x08000538   0x000000e4   Code   RO         4116    .text               mf_w.l(dmul.o)
+    0x0800061c   0x0800061c   0x000000de   Code   RO         4118    .text               mf_w.l(ddiv.o)
+    0x080006fa   0x080006fa   0x00000030   Code   RO         4120    .text               mf_w.l(dfixul.o)
+    0x0800072a   0x0800072a   0x00000002   PAD
+    0x0800072c   0x0800072c   0x00000030   Code   RO         4122    .text               mf_w.l(cdrcmple.o)
+    0x0800075c   0x0800075c   0x00000024   Code   RO         4124    .text               mc_w.l(init.o)
+    0x08000780   0x08000780   0x0000001e   Code   RO         4126    .text               mc_w.l(llshl.o)
+    0x0800079e   0x0800079e   0x00000020   Code   RO         4128    .text               mc_w.l(llushr.o)
+    0x080007be   0x080007be   0x00000024   Code   RO         4130    .text               mc_w.l(llsshr.o)
+    0x080007e2   0x080007e2   0x000000ba   Code   RO         4132    .text               mf_w.l(depilogue.o)
+    0x0800089c   0x0800089c   0x00000098   Code   RO         3757    i.Auto_Avoidance    radrr.o
+    0x08000934   0x08000934   0x00000024   Code   RO         3758    i.Avoidance_Init    radrr.o
+    0x08000958   0x08000958   0x00000004   Code   RO         3620    i.BusFault_Handler  stm32f10x_it.o
+    0x0800095c   0x0800095c   0x00000002   Code   RO         3621    i.DebugMon_Handler  stm32f10x_it.o
+    0x0800095e   0x0800095e   0x00000018   Code   RO         3196    i.Delay_ms          delay.o
+    0x08000976   0x08000976   0x0000002e   Code   RO         3198    i.Delay_us          delay.o
+    0x080009a4   0x080009a4   0x00000116   Code   RO         1347    i.GPIO_Init         stm32f10x_gpio.o
+    0x08000aba   0x08000aba   0x00000002   PAD
+    0x08000abc   0x08000abc   0x00000090   Code   RO         1349    i.GPIO_PinRemapConfig  stm32f10x_gpio.o
+    0x08000b4c   0x08000b4c   0x00000012   Code   RO         1351    i.GPIO_ReadInputDataBit  stm32f10x_gpio.o
+    0x08000b5e   0x08000b5e   0x00000004   Code   RO         1354    i.GPIO_ResetBits    stm32f10x_gpio.o
+    0x08000b62   0x08000b62   0x00000004   Code   RO         1355    i.GPIO_SetBits      stm32f10x_gpio.o
+    0x08000b66   0x08000b66   0x0000000a   Code   RO         1358    i.GPIO_WriteBit     stm32f10x_gpio.o
+    0x08000b70   0x08000b70   0x00000022   Code   RO         3759    i.Get_Distance_At_Angle  radrr.o
+    0x08000b92   0x08000b92   0x00000002   PAD
+    0x08000b94   0x08000b94   0x00000098   Code   RO         3551    i.HCSR04_GetDistance  hcsr04.o
+    0x08000c2c   0x08000c2c   0x00000044   Code   RO         3552    i.HCSR04_Init       hcsr04.o
+    0x08000c70   0x08000c70   0x00000004   Code   RO         3622    i.HardFault_Handler  stm32f10x_it.o
+    0x08000c74   0x08000c74   0x00000004   Code   RO         3623    i.MemManage_Handler  stm32f10x_it.o
+    0x08000c78   0x08000c78   0x00000040   Code   RO         3479    i.Motor1_SetSpeed   motor.o
+    0x08000cb8   0x08000cb8   0x00000044   Code   RO         3480    i.Motor2_SetSpeed   motor.o
+    0x08000cfc   0x08000cfc   0x00000018   Code   RO         3481    i.Motor_Init        motor.o
+    0x08000d14   0x08000d14   0x00000014   Code   RO         3760    i.Move_Backward     radrr.o
+    0x08000d28   0x08000d28   0x00000010   Code   RO         3761    i.Move_Forward      radrr.o
+    0x08000d38   0x08000d38   0x00000002   Code   RO         3624    i.NMI_Handler       stm32f10x_it.o
+    0x08000d3a   0x08000d3a   0x00000002   PAD
+    0x08000d3c   0x08000d3c   0x00000070   Code   RO          137    i.NVIC_Init         misc.o
+    0x08000dac   0x08000dac   0x00000014   Code   RO          138    i.NVIC_PriorityGroupConfig  misc.o
+    0x08000dc0   0x08000dc0   0x0000002a   Code   RO         3289    i.OLED_Clear        oled.o
+    0x08000dea   0x08000dea   0x00000002   PAD
+    0x08000dec   0x08000dec   0x00000050   Code   RO         3290    i.OLED_I2C_Init     oled.o
+    0x08000e3c   0x08000e3c   0x0000005c   Code   RO         3291    i.OLED_I2C_SendByte  oled.o
+    0x08000e98   0x08000e98   0x00000034   Code   RO         3292    i.OLED_I2C_Start    oled.o
+    0x08000ecc   0x08000ecc   0x00000028   Code   RO         3293    i.OLED_I2C_Stop     oled.o
+    0x08000ef4   0x08000ef4   0x000000ae   Code   RO         3294    i.OLED_Init         oled.o
+    0x08000fa2   0x08000fa2   0x00000022   Code   RO         3296    i.OLED_SetCursor    oled.o
+    0x08000fc4   0x08000fc4   0x00000074   Code   RO         3298    i.OLED_ShowChar     oled.o
+    0x08001038   0x08001038   0x00000028   Code   RO         3302    i.OLED_ShowString   oled.o
+    0x08001060   0x08001060   0x00000020   Code   RO         3303    i.OLED_WriteCommand  oled.o
+    0x08001080   0x08001080   0x00000020   Code   RO         3304    i.OLED_WriteData    oled.o
+    0x080010a0   0x080010a0   0x000000e4   Code   RO         3482    i.PWM_Init          motor.o
+    0x08001184   0x08001184   0x00000098   Code   RO         3521    i.PWM_Servo_Init    servo.o
+    0x0800121c   0x0800121c   0x00000010   Code   RO         3522    i.PWM_SetCompare1   servo.o
+    0x0800122c   0x0800122c   0x00000014   Code   RO         3483    i.PWM_SetCompare3   motor.o
+    0x08001240   0x08001240   0x00000014   Code   RO         3484    i.PWM_SetCompare4   motor.o
+    0x08001254   0x08001254   0x00000002   Code   RO         3625    i.PendSV_Handler    stm32f10x_it.o
+    0x08001256   0x08001256   0x00000002   PAD
+    0x08001258   0x08001258   0x00000020   Code   RO         1775    i.RCC_APB1PeriphClockCmd  stm32f10x_rcc.o
+    0x08001278   0x08001278   0x00000020   Code   RO         1777    i.RCC_APB2PeriphClockCmd  stm32f10x_rcc.o
+    0x08001298   0x08001298   0x000000d4   Code   RO         1785    i.RCC_GetClocksFreq  stm32f10x_rcc.o
+    0x0800136c   0x0800136c   0x00000002   Code   RO         3626    i.SVC_Handler       stm32f10x_it.o
+    0x0800136e   0x0800136e   0x00000002   PAD
+    0x08001370   0x08001370   0x000000b8   Code   RO         3399    i.Serial_Init       serial.o
+    0x08001428   0x08001428   0x00000008   Code   RO         3523    i.Servo_Init        servo.o
+    0x08001430   0x08001430   0x0000003c   Code   RO         3524    i.Servo_SetAngle    servo.o
+    0x0800146c   0x0800146c   0x00000008   Code   RO           24    i.SetSysClock       system_stm32f10x.o
+    0x08001474   0x08001474   0x000000e0   Code   RO           25    i.SetSysClockTo72   system_stm32f10x.o
+    0x08001554   0x08001554   0x00000080   Code   RO         3762    i.Smart_Avoidance   radrr.o
+    0x080015d4   0x080015d4   0x00000010   Code   RO         3763    i.Stop              radrr.o
+    0x080015e4   0x080015e4   0x00000002   Code   RO         3627    i.SysTick_Handler   stm32f10x_it.o
+    0x080015e6   0x080015e6   0x00000002   PAD
+    0x080015e8   0x080015e8   0x00000060   Code   RO           27    i.SystemInit        system_stm32f10x.o
+    0x08001648   0x08001648   0x00000018   Code   RO         2421    i.TIM_Cmd           stm32f10x_tim.o
+    0x08001660   0x08001660   0x0000000c   Code   RO         2448    i.TIM_InternalClockConfig  stm32f10x_tim.o
+    0x0800166c   0x0800166c   0x00000098   Code   RO         2450    i.TIM_OC1Init       stm32f10x_tim.o
+    0x08001704   0x08001704   0x000000a0   Code   RO         2460    i.TIM_OC3Init       stm32f10x_tim.o
+    0x080017a4   0x080017a4   0x0000007c   Code   RO         2465    i.TIM_OC4Init       stm32f10x_tim.o
+    0x08001820   0x08001820   0x00000014   Code   RO         2468    i.TIM_OCStructInit  stm32f10x_tim.o
+    0x08001834   0x08001834   0x00000004   Code   RO         2482    i.TIM_SetCompare1   stm32f10x_tim.o
+    0x08001838   0x08001838   0x00000004   Code   RO         2484    i.TIM_SetCompare3   stm32f10x_tim.o
+    0x0800183c   0x0800183c   0x00000006   Code   RO         2485    i.TIM_SetCompare4   stm32f10x_tim.o
+    0x08001842   0x08001842   0x00000002   PAD
+    0x08001844   0x08001844   0x000000a4   Code   RO         2492    i.TIM_TimeBaseInit  stm32f10x_tim.o
+    0x080018e8   0x080018e8   0x00000010   Code   RO         3764    i.Turn_Left         radrr.o
+    0x080018f8   0x080018f8   0x00000010   Code   RO         3765    i.Turn_Right        radrr.o
+    0x08001908   0x08001908   0x00000038   Code   RO         3406    i.USART1_IRQHandler  serial.o
+    0x08001940   0x08001940   0x0000001e   Code   RO         2957    i.USART_ClearITPendingBit  stm32f10x_usart.o
+    0x0800195e   0x0800195e   0x00000018   Code   RO         2960    i.USART_Cmd         stm32f10x_usart.o
+    0x08001976   0x08001976   0x00000054   Code   RO         2964    i.USART_GetITStatus  stm32f10x_usart.o
+    0x080019ca   0x080019ca   0x0000004a   Code   RO         2966    i.USART_ITConfig    stm32f10x_usart.o
+    0x08001a14   0x08001a14   0x000000d8   Code   RO         2967    i.USART_Init        stm32f10x_usart.o
+    0x08001aec   0x08001aec   0x0000000a   Code   RO         2974    i.USART_ReceiveData  stm32f10x_usart.o
+    0x08001af6   0x08001af6   0x00000004   Code   RO         3628    i.UsageFault_Handler  stm32f10x_it.o
+    0x08001afa   0x08001afa   0x00000002   PAD
+    0x08001afc   0x08001afc   0x00000028   Code   RO         4056    i.__0sprintf        mc_w.l(printfa.o)
+    0x08001b24   0x08001b24   0x0000000e   Code   RO         4136    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x08001b32   0x08001b32   0x00000002   Code   RO         4137    i.__scatterload_null  mc_w.l(handlers.o)
+    0x08001b34   0x08001b34   0x0000000e   Code   RO         4138    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x08001b42   0x08001b42   0x00000002   PAD
+    0x08001b44   0x08001b44   0x00000184   Code   RO         4061    i._fp_digits        mc_w.l(printfa.o)
+    0x08001cc8   0x08001cc8   0x000006dc   Code   RO         4062    i._printf_core      mc_w.l(printfa.o)
+    0x080023a4   0x080023a4   0x00000024   Code   RO         4063    i._printf_post_padding  mc_w.l(printfa.o)
+    0x080023c8   0x080023c8   0x0000002e   Code   RO         4064    i._printf_pre_padding  mc_w.l(printfa.o)
+    0x080023f6   0x080023f6   0x0000000a   Code   RO         4066    i._sputc            mc_w.l(printfa.o)
+    0x08002400   0x08002400   0x00000014   Code   RO         3577    i.main              main.o
+    0x08002414   0x08002414   0x000005f0   Data   RO         3305    .constdata          oled.o
+    0x08002a04   0x08002a04   0x00000020   Data   RO         4134    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08002d70, Size: 0x00000c08, Max: 0x00005000, ABSOLUTE, COMPRESSED[0x000000bc])
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08002a24, Size: 0x00000428, Max: 0x00005000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   COMPRESSED   0x00000014   Data   RW         1805    .data               stm32f10x_rcc.o
-    0x20000014   COMPRESSED   0x00000002   Data   RW         3408    .data               serial.o
-    0x20000016   COMPRESSED   0x00000002   PAD
-    0x20000018   COMPRESSED   0x00000008   Data   RW         3578    .data               main.o
-    0x20000020   COMPRESSED   0x0000077d   Data   RW         3689    .data               menu.o
-    0x2000079d   COMPRESSED   0x00000001   PAD
-    0x2000079e   COMPRESSED   0x00000004   Data   RW         3740    .data               bt_control.o
-    0x200007a2   COMPRESSED   0x00000002   PAD
-    0x200007a4        -       0x00000060   Zero   RW         3688    .bss                menu.o
-    0x20000804   COMPRESSED   0x00000004   PAD
-    0x20000808        -       0x00000400   Zero   RW            1    STACK               startup_stm32f10x_md.o
+    0x20000000   0x08002a24   0x00000014   Data   RW         1805    .data               stm32f10x_rcc.o
+    0x20000014   0x08002a38   0x00000002   Data   RW         3408    .data               serial.o
+    0x20000016   0x08002a3a   0x00000002   PAD
+    0x20000018   0x08002a3c   0x00000004   Data   RW         3553    .data               hcsr04.o
+    0x2000001c   0x08002a40   0x0000000c   Data   RW         3766    .data               radrr.o
+    0x20000028        -       0x00000400   Zero   RW            1    STACK               startup_stm32f10x_md.o
 
 
 ==============================================================================
@@ -1621,18 +1641,19 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       232         10          0          4          0        775   bt_control.o
          0          0          0          0          0       4508   core_cm3.o
-        92         12          0          8          0        737   main.o
-      1038         88          0       1917         96       5385   menu.o
+        70          0          0          0          0        858   delay.o
+       220         14          0          4          0       1303   hcsr04.o
+        20          0          0          0          0        399   main.o
        132         22          0          0          0     204595   misc.o
        424         48          0          0          0       2904   motor.o
-       822         22       1520          0          0       7073   oled.o
-       280         34          0          2          0       2134   serial.o
+       734         22       1520          0          0       5923   oled.o
+       434         38          0         12          0       4015   radrr.o
+       240         22          0          2          0       1276   serial.o
        236         18          0          0          0       1921   servo.o
         36          8        236          0       1024        784   startup_stm32f10x_md.o
          0          0          0          0          0       1624   stm32f10x_adc.o
-       440          6          0          0          0      12318   stm32f10x_gpio.o
+       458          6          0          0          0      12874   stm32f10x_gpio.o
         26          0          0          0          0       3450   stm32f10x_it.o
        276         32          0         20          0      12782   stm32f10x_rcc.o
        670         82          0          0          0      26042   stm32f10x_tim.o
@@ -1640,15 +1661,14 @@ Image component sizes
        328         28          0          0          0      44957   system_stm32f10x.o
 
     ----------------------------------------------------------------------
-      5488        416       1788       1956       1124     343105   Object Totals
+      4760        346       1788         40       1024     341331   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        18          0          0          5          4          0   (incl. Padding)
+        18          0          0          2          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
 
-        86          0          0          0          0          0   __dczerorl2.o
          0          0          0          0          0          0   entry.o
          0          0          0          0          0          0   entry10a.o
          0          0          0          0          0          0   entry11a.o
@@ -1663,8 +1683,7 @@ Image component sizes
         30          0          0          0          0         68   llshl.o
         36          0          0          0          0         68   llsshr.o
         32          0          0          0          0         68   llushr.o
-      2296         84          0          0          0        520   printfa.o
-        28          0          0          0          0         76   strcmp.o
+      2276         86          0          0          0        520   printfa.o
         44          0          0          0          0         80   uidiv.o
         98          0          0          0          0         92   uldiv.o
         48          0          0          0          0         68   cdrcmple.o
@@ -1677,21 +1696,22 @@ Image component sizes
        124          0          0          0          0         88   fdiv.o
        110          0          0          0          0        168   fepilogue.o
         40          0          0          0          0         68   ffixui.o
+        18          0          0          0          0         68   fflti.o
        100          0          0          0          0         76   fmul.o
 
     ----------------------------------------------------------------------
-      4356        100          0          0          0       2236   Library Totals
+      4240        102          0          0          0       2228   Library Totals
          4          0          0          0          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
 
-      2736        100          0          0          0       1040   mc_w.l
-      1616          0          0          0          0       1196   mf_w.l
+      2602        102          0          0          0        964   mc_w.l
+      1634          0          0          0          0       1264   mf_w.l
 
     ----------------------------------------------------------------------
-      4356        100          0          0          0       2236   Library Totals
+      4240        102          0          0          0       2228   Library Totals
 
     ----------------------------------------------------------------------
 
@@ -1700,15 +1720,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      9844        516       1788       1956       1124     340737   Grand Totals
-      9844        516       1788        188       1124     340737   ELF Image Totals (compressed)
-      9844        516       1788        188          0          0   ROM Totals
+      9000        448       1788         40       1024     338771   Grand Totals
+      9000        448       1788         40       1024     338771   ELF Image Totals
+      9000        448       1788         40          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                11632 (  11.36kB)
-    Total RW  Size (RW Data + ZI Data)              3080 (   3.01kB)
-    Total ROM Size (Code + RO Data + RW Data)      11820 (  11.54kB)
+    Total RO  Size (Code + RO Data)                10788 (  10.54kB)
+    Total RW  Size (RW Data + ZI Data)              1064 (   1.04kB)
+    Total ROM Size (Code + RO Data + RW Data)      10828 (  10.57kB)
 
 ==============================================================================
 
