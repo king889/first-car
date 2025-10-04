@@ -2,6 +2,7 @@
 #include "OLED.h"
 #include "stdio.h"
 #include "BT_Control.h"
+#include "Radrr.h"
 #define W 17 //11
 #define S 34 //22
 #define A 51 //33
@@ -19,6 +20,7 @@
 
 #define MAX_STACK 10
 extern uint16_t Speed;
+extern uint16_t Distance;
 
 
 typedef struct Menu_Item
@@ -102,10 +104,11 @@ uint8_t display(Menu* menu, uint8_t pointer, uint8_t mode){
             OLED_ShowString(i+2,1,"->");
             OLED_ShowString(i+2,3,menu->items[i].title);
 			if(menu->items[i].canmod==0 && menu->items[i].val==5){OLED_ShowNum(i+2,14,Speed,3);}
+			if(menu->items[i].canmod==0 && menu->items[i].val==6){OLED_ShowNum(i+2,14,Distance,3);}
 			
         }
         else{
-            OLED_ShowString(i+2,1,"  ");  // 清除之前的箭头
+            OLED_ShowString(i+2,1,"  ");  
             OLED_ShowString(i+2,3,menu->items[i].title);
 			if(menu->items[i].canmod==0 && menu->items[i].val==5){OLED_ShowNum(i+2,14,Speed,3);}
         }
@@ -121,20 +124,17 @@ static Menu main_menu;
 
 static Menu Line_Patrol = {
     .title = "Line Patrol",
-    .item_num = 2,
+    .item_num = 1,
     .items = {
-        {"Speed", NULL, 0, 1},
-        {"Start", NULL, 1, 0}
+        {"Start", NULL, 7, 0}
     }
 };
 
 static Menu Explore = {
     .title = "Explore",
-    .item_num = 3,
+    .item_num = 1,
     .items = {
-        {"Speed", NULL, 0, 1},
-        {"Start", NULL, 2, 0},
-        {"Status", NULL, 2, 0}
+        {"Distance", NULL, 6, 0},
     }
 };
 

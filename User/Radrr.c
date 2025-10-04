@@ -2,8 +2,10 @@
 #include "OLED.h"
 #include "Delay.h"
 #include <stdio.h>
+#include "serial.h"
+#include "menu.h"
 
-// 函数声明
+
 void Servo_Init(void);
 void Servo_SetAngle(float Angle);
 void HCSR04_Init(void);
@@ -13,12 +15,14 @@ void Motor2_SetSpeed(int8_t Speed);
 void Avoidance_Init(void);
 void Auto_Avoidance(void);
 
-// 避障相关变量
+
 #define SAFE_DISTANCE 100  // 安全距离1000mm
 #define MOVE_SPEED 100      // 前进速度
 #define TURN_SPEED 100      // 转向速度
 #define CHECK_INTERVAL 500  // 检查间隔(ms)
 
+
+uint16_t Distance;
 /**
  * @brief 避障系统初始化
  */
@@ -111,11 +115,11 @@ void Smart_Avoidance(void) {
     if(left_distance > right_distance) {
         // 左转（制动转弯）
         Turn_Left();
-        Delay_ms(800);
+        Delay_ms(2500);
     } else {
         // 右转（制动转弯）
         Turn_Right();
-        Delay_ms(800);
+        Delay_ms(2500);
     }
     
     // 停止并重新指向正前方
@@ -133,9 +137,11 @@ void Auto_Avoidance(void) {
     static int check_counter = 0;
     static int is_avoiding = 0;  // 避障状态标志
     char buffer[32];
+    uint8_t direction;
+	while(1){
     
-    // 定期检查前方是否有障碍
-    check_counter++;
+    direction=Serial_GetRxData();
+	check_counter++;
     
     if(check_counter >= (CHECK_INTERVAL/10)) {  // 每CHECK_INTERVAL毫秒检查一次
         check_counter = 0;
@@ -145,7 +151,8 @@ void Auto_Avoidance(void) {
         
         // 显示距离信息
         sprintf(buffer, "Dist:%d mm", front_distance);
-        OLED_ShowString(1, 1, buffer);
+        OLED_Clear();
+		OLED_ShowString(2, 1, buffer);
         
         // 如果前方有障碍且不在避障过程中
         if(front_distance <= SAFE_DISTANCE && front_distance > 0 && !is_avoiding) {
@@ -160,8 +167,19 @@ void Auto_Avoidance(void) {
         }
     }
     
-    // 如果不在避障状态，保持前进
+
     if(!is_avoiding) {
         Move_Forward();
     }
+	if (Serial_GetRxFlag() == 1){
+		if(direction==68){
+			Motor1_SetSpeed(0);
+			Motor2_SetSpeed(0);
+			menu_control(68);
+			break;
+
+		}
+	}
+	Delay_ms(10);
+	}
 }

@@ -2,6 +2,8 @@
 #include "OLED.h"
 #include "Delay.h"
 #include <stdio.h>
+#include "serial.h"
+#include "menu.h"
 
 // 函数声明
 void LineTracker_Init(void);
@@ -85,16 +87,29 @@ void Trace_task(void) {
  * @brief 主巡线函数
  */
 void Line_Following(void) {
-    char buffer[32];
-    
+    char buffer1[32];
+	char buffer2[32];
+    uint8_t direction;
+	//Serial_Init();
     while(1) {
         Trace_task();
         
         // 显示传感器状态
         Read_Sensors();
-        sprintf(buffer, "X1:%d X2:%d X3:%d X4:%d", X1, X2, X3, X4);
-        OLED_ShowString(1, 1, buffer);
-        
+        sprintf(buffer1,"X1:%d X2:%d",X1,X2);
+        sprintf(buffer2,"X3:%d X4:%d",X3,X4);
+		OLED_ShowString(1, 1, buffer1);
+		OLED_ShowString(2,1,buffer2);
+        if (Serial_GetRxFlag() == 1){
+			direction=Serial_GetRxData();
+			if(direction==68){
+				Motor1_SetSpeed(0);
+				Motor2_SetSpeed(0);
+				menu_control(68);
+				break;
+					
+			}
+		}
         Delay_ms(10);
     }
 }

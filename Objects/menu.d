@@ -31,3 +31,4 @@
 .\objects\menu.o: .\Hardware\OLED.h
 .\objects\menu.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\menu.o: User\BT_Control.h
+.\objects\menu.o: User\Radrr.h

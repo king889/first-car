@@ -31,3 +31,5 @@
 .\objects\line.o: .\Hardware\OLED.h
 .\objects\line.o: .\System\Delay.h
 .\objects\line.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+.\objects\line.o: .\Hardware\serial.h
+.\objects\line.o: User\menu.h

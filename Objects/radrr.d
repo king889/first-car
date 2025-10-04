@@ -31,3 +31,5 @@
 .\objects\radrr.o: .\Hardware\OLED.h
 .\objects\radrr.o: .\System\Delay.h
 .\objects\radrr.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+.\objects\radrr.o: .\Hardware\serial.h
+.\objects\radrr.o: User\menu.h
